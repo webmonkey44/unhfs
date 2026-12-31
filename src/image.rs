@@ -1,8 +1,8 @@
 //! Finds the HFS volume inside an image file. Formats, in this order:
 //!
 //!   DiskCopy 4.2   84-byte header, raw sectors follow
-//!   raw HFS        'BD' at byte 1024
-//!   partitioned    Apple partition map, first Apple_HFS partition
+//!   raw            'BD', 'H+' or 'HX' at byte 1024
+//!   partitioned    Apple partition map, first Apple_HFS(X) partition
 //!                  (hard disk images, hybrid CDs)
 //!
 //! Matches reference/src/hfs_image.c.
@@ -38,14 +38,14 @@ fn sig_at(f: &mut Source, off: u64) -> Option<u16> {
     }
 }
 
+/// HFS, or HFS+ / HFSX ('H+', 'HX').
 fn is_hfs_at(f: &mut Source, off: u64) -> bool {
-    sig_at(f, off) == Some(0x4244)
+    matches!(sig_at(f, off), Some(0x4244 | 0x482B | 0x4858))
 }
 
 fn bad_volume_kind(f: &mut Source, off: u64) -> Option<&'static str> {
     match sig_at(f, off)? {
         0xD2D7 => Some("MFS"),
-        0x482B | 0x4858 => Some("HFS+"),
         _ => None,
     }
 }
@@ -70,7 +70,7 @@ fn find_apm(f: &mut Source, size: u64) -> Option<(u64, u64)> {
         if !read_at(f, 512 * (i as u64 + 1), &mut e) || be16(&e, 0) != 0x504D {
             return None;
         }
-        if &e[48..58] != b"Apple_HFS\0" {
+        if &e[48..58] != b"Apple_HFS\0" && &e[48..59] != b"Apple_HFSX\0" {
             continue;
         }
         let start = be32(&e, 8) as u64;

@@ -487,7 +487,10 @@ fn indent(out: &mut Vec<u8>, depth: usize) {
 fn tree_node(out: &mut Vec<u8>, t: &Tree, i: usize, depth: usize) {
     let n = &t.nodes[i];
     let (name, enc) = if n.parent.is_none() {
-        t.dec.decode_name(&n.e.name, n.e.script)
+        match &n.e.uname {
+            Some(u) => (unhfs::names::unix_component(u), "unicode"),
+            None => t.dec.decode_name(&n.e.name, n.e.script),
+        }
     } else {
         (n.unix_name.clone(), n.encoding)
     };

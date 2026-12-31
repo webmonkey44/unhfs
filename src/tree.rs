@@ -102,12 +102,18 @@ impl Tree {
         let mut used: Vec<String> = Vec::new();
         let kids = self.nodes[dir].children.clone();
         for c in kids {
-            let (raw, script, rfork) = {
+            let (raw, script, rfork, uname) = {
                 let e = &self.nodes[c].e;
-                (e.name.clone(), e.script, !e.directory && e.rsrc_size > 0)
+                (e.name.clone(), e.script, !e.directory && e.rsrc_size > 0, e.uname.clone())
             };
-            let (mac, _) = self.dec.decode_raw(&raw, script);
-            let (base, enc) = self.dec.decode_name(&raw, script);
+            let (mac, base, enc) = match uname {
+                Some(u) => (u.clone(), crate::names::unix_component(&u), "unicode"),
+                None => {
+                    let (mac, _) = self.dec.decode_raw(&raw, script);
+                    let (base, enc) = self.dec.decode_name(&raw, script);
+                    (mac, base, enc)
+                }
+            };
             let mut name = base.clone();
             let mut k = 1;
             loop {

@@ -32,11 +32,27 @@ See "tohfs" below.
 - DiskCopy 4.2 (.image)
 - partitioned images with an Apple partition map: hard disks, Apple
   CDs (.iso, .toast, .cdr), hybrid CDs
+- HFS+ and HFSX (Mac OS Extended), also inside an HFS wrapper (Mac OS
+  8.1 and later disks). Rust only, read only.
 
 The volume is read in place; nothing is copied to a temporary file.
 Compressed images are read too (Rust only, see "Compression").
-`--convert` writes the bare volume to IMAGE.hfs (or `-O FILE`). MFS,
-HFS+ and compressed Disk Copy 6 (NDIF) images are not supported.
+`--convert` writes the bare volume to IMAGE.hfs (or `-O FILE`). MFS
+and compressed Disk Copy 6 (NDIF) images are not supported.
+
+HFS+ notes:
+
+- Names are Unicode and come out as stored (decomposed, NFD).
+- Hard links read as the file they point to. The private folders
+  (hard link store, journal files) are left out, as NetBSD does.
+- The journal is not replayed. A volume that was not unmounted may
+  show old data; the same goes for an image of a running emulator,
+  where files written since the last flush read as zeros.
+- Files compressed by Mac OS X 10.6 and later (decmpfs) are not
+  decoded.
+
+To read a running QEMU guest's disk: `qemu-img convert -U -O raw
+disk.qcow2 disk.raw`, then unhfs disk.raw.
 
 ## Names
 
@@ -142,9 +158,9 @@ it. After a deliberate change: `tests/update.sh build/unhfs build/mkdisks`
 
 ## Layout
 
-    src/            Rust version: lib (hfs.rs read, hfsw.rs write,
-                    image.rs, names.rs, macenc.rs), main.rs = unhfs,
-                    bin/tohfs.rs
+    src/            Rust version: lib (hfs.rs read, hfsplus.rs HFS+
+                    read, hfsw.rs write, image.rs, names.rs,
+                    macenc.rs), main.rs = unhfs, bin/tohfs.rs
     reference/      C version (libhfs, CMake)
     tests/          disks, generator, expected output, scripts
     tools/          gen_macenc.pl: encoding tables for both versions
@@ -154,3 +170,6 @@ it. After a deliberate change: `tests/update.sh build/unhfs build/mkdisks`
 
 GPL version 2 or later (libhfs is GPL). The encoding tables are
 generated from Apple's published Mac OS mapping tables.
+
+src/hfsplus.rs is ported from NetBSD's sys/fs/hfs/libhfs.c, under the
+2-clause BSD license; its notice is kept in the file.
