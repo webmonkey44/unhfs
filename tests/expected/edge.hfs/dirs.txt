@@ -1,0 +1,62 @@
+.
+./Deep
+./Deep/Level 01 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/Level 11 folder name xxxxxxxxx
+./Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/Level 11 folder name xxxxxxxxx/Level 12 folder name xxxxxxxxx
+./Edge
+./Edge/Folder ƒ
+./Forks
+./Many
+./Many/Folder 00
+./Many/Folder 01
+./Many/Folder 02
+./Many/Folder 03
+./Many/Folder 04
+./Many/Folder 05
+./Many/Folder 06
+./Many/Folder 07
+./Many/Folder 08
+./Many/Folder 09
+./Many/Folder 10
+./Many/Folder 11
+./Many/Folder 12
+./Many/Folder 13
+./Many/Folder 14
+./Many/Folder 15
+./Many/Folder 16
+./Many/Folder 17
+./Many/Folder 18
+./Many/Folder 19
+./Many/Folder 20
+./Many/Folder 21
+./Many/Folder 22
+./Many/Folder 23
+./Many/Folder 24
+./Many/Folder 25
+./Many/Folder 26
+./Many/Folder 27
+./Many/Folder 28
+./Many/Folder 29
+./Many/Folder 30
+./Many/Folder 31
+./Many/Folder 32
+./Many/Folder 33
+./Many/Folder 34
+./Many/Folder 35
+./Many/Folder 36
+./Many/Folder 37
+./Many/Folder 38
+./Many/Folder 39
+./Scripts
+./Scripts/flagged
+./Scripts/flagged/資料
+./Scripts/unflagged

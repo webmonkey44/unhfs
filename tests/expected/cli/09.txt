@@ -1,0 +1,36 @@
+f TEXT/ttxt         26          0 2000-01-01 12:00 Edge/ leading space
+f TEXT/ttxt         46          0 2000-01-01 12:00 Edge/%Resource Name
+f TEXT/ttxt         32          0 2000-01-01 12:00 Edge/-dash first
+f TEXT/ttxt         22          0 2000-01-01 12:00 Edge/__
+f TEXT/ttxt         23          0 2000-01-01 12:00 Edge/__~2
+f TEXT/ttxt         25          0 2000-01-01 12:00 Edge/.hidden
+f TEXT/ttxt         21          0 2000-01-01 12:00 Edge/∕
+f TEXT/ttxt         20          0 2000-01-01 12:00 Edge/A∕ROSE
+f TEXT/ttxt         35          0 2000-01-01 12:00 Edge/ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùû
+f TEXT/ttxt         30          0 2000-01-01 12:00 Edge/ctrl\001\037
+f TEXT/ttxt         31          0 2000-01-01 12:00 Edge/del\177
+f TEXT/ttxt         41          0 2000-01-01 12:00 Edge/Diskettekopieën
+d                                 2000-01-01 12:00 Edge/Folder ƒ/
+f TEXT/ttxt          5          0 2000-01-01 12:00 Edge/Folder ƒ/inside
+f TEXT/ttxt         28          0 2000-01-01 12:00 Edge/Icon\r
+f TEXT/ttxt         42          0 2000-01-01 12:00 Edge/København
+f TEXT/ttxt         44          0 2000-01-01 12:00 Edge/Mac® Delta ∆
+f TEXT/ttxt         38          0 2000-01-01 12:00 Edge/option space
+f TEXT/ttxt         37          0 2000-01-01 12:00 Edge/Price €5
+f rsrc/RSED         10        300 2000-01-01 12:00 Edge/Resource Name~2
+f TEXT/ttxt         45          0 2000-01-01 12:00 Edge/Smˆrg∆sbord
+f TEXT/ttxt         33          0 2000-01-01 12:00 Edge/star*quest?<pipe|>
+f TEXT/ttxt         29          0 2000-01-01 12:00 Edge/tab\there
+f TEXT/ttxt         34          0 2000-01-01 12:00 Edge/ThirtyOneCharacterNameXXXXXXXX1
+f TEXT/ttxt         39          0 2000-01-01 12:00 Edge/Trade™ bullet• dots…
+f TEXT/ttxt         27          0 2000-01-01 12:00 Edge/trailing space 
+f TEXT/ttxt         43          0 2000-01-01 12:00 Edge/UTF-8 Café
+f TEXT/ttxt         24          0 2000-01-01 12:00 Edge/__~3
+f TEXT/ttxt         40          0 2000-01-01 12:00 Edge/•Bullet first
+f TEXT/ttxt         36          0 2000-01-01 12:00 Edge/ Apple logo
+exit 0
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image

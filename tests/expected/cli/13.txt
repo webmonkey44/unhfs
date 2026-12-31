@@ -1,0 +1,36 @@
+Extracting into ./edge
+Created directory: ./edge/Forks
+Extracted ./edge/Forks/both forks
+Extracted ./edge/Forks/data only
+Extracted ./edge/Forks/date 1904
+Extracted ./edge/Forks/date 1970
+Extracted ./edge/Forks/date 2040
+Extracted ./edge/Forks/empty
+Extracted ./edge/Forks/frag A
+Extracted ./edge/Forks/frag B
+Extracted ./edge/Forks/invisible
+Extracted ./edge/Forks/locked
+Extracted ./edge/Forks/rsrc only
+Extracted ./edge/Forks/type EUD∆
+Done.
+exit 0
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image
+e057555ed47cb83525cedbe655ba8d8e29cce5f90922be1b25359ddb50130085  ./edge/Forks/%both forks
+16a608632625bfc3a1861f16c91732ee930e5e6e9643bb12b5ef0f90f26bcb1e  ./edge/Forks/%frag A
+9895f86eed839b28d4da0c407e89c2820ed7ac616107e092c19a43e828ab636a  ./edge/Forks/%rsrc only
+351580021d762304a2f4c9c284f939b3ead043092127464af0f566b01db02ecb  ./edge/Forks/both forks
+412362ee19af2104ca7ef75df3eb492273a38738203e872c7352e09e110c2a2e  ./edge/Forks/data only
+7547f013db9b7755b77aa82f087e52e9527ec4f34581f9529680c88a7a7e796a  ./edge/Forks/date 1904
+a95cb18330c1496adb01a582abbfae0796f01b3f54d3a53e4a13afcf74098893  ./edge/Forks/date 1970
+1ad4167732795162bc1634895e0a6b6beb649b14e805ca5e3891ab2f888fa3f4  ./edge/Forks/date 2040
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./edge/Forks/empty
+dc1ebea622b0003092c05774005b09fbc4f69b436e0196a401fe2f934c0182af  ./edge/Forks/frag A
+dc1ebea622b0003092c05774005b09fbc4f69b436e0196a401fe2f934c0182af  ./edge/Forks/frag B
+11688c1d18f8884809122f02d84d5bc89923c10d98cace46ac6e42d35c929cf7  ./edge/Forks/invisible
+f78b5cbba1e2436f26644dc37224fdea5b6ab9959108c32e2b1eb0e569b2f2af  ./edge/Forks/locked
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./edge/Forks/rsrc only
+02dcfca77f48db1c5561a30ab3e553826b763442cc10e3cc18d3d60d0fea5007  ./edge/Forks/type EUD∆

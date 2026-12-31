@@ -1,0 +1,31 @@
+Usage: unhfs [options] image
+
+Options:
+  -t               List contents only
+  -v               Verbose output
+  -o               Overwrite existing files
+  -k               Keep existing files
+  -C DIR           Extract into DIR
+  -c,--check       Read every fork of the image, write nothing
+  --convert        Convert image only
+  --debug          Enable debug output
+  --encoding NAME  Read names that carry no script in their Finder
+                   info as NAME, as a Mac with that system script
+                   shows them (roman, centeuro, icelandic, turkish,
+                   croatian, romanian, japanese, chinesetrad,
+                   chinesesimp, korean, cyrillic, greek, arabic,
+                   hebrew, farsi, thai). Default: guess per name.
+  --json[=FILE]    Write JSON extraction manifest
+                   (default: IMAGE.json)
+  --json-file-tree[=FILE]  Write JSON filesystem tree manifest
+                           (default: IMAGE-file-tree.json)
+  --tjson[=FILE]  Alias for --json-file-tree
+                  (default: IMAGE-file-tree.json)
+  -O FILE          Output converted image
+  --output FILE    Output converted image
+exit 1
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image

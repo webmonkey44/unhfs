@@ -1,0 +1,8 @@
+Writing raw HFS volume from DiskCopy 4.2 image...
+Wrote d/edge.hfs
+exit 0
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image

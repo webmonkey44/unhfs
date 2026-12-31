@@ -1,0 +1,10 @@
+f TEXT/ttxt          9          0 2000-01-01 12:00 Café
+f TEXT/ttxt         12          0 2000-01-01 12:00 アプリケーション
+f TEXT/ttxt          7          0 2000-01-01 12:00 子
+f TEXT/ttxt         10          0 2000-01-01 12:00 システム
+f TEXT/ttxt         13          0 2000-01-01 12:00 初期設定
+f TEXT/ttxt         11          0 2000-01-01 12:00 書類
+f TEXT/ttxt         14          0 2000-01-01 12:00 読んでください
+f TEXT/ttxt          8          0 2000-01-01 12:00 Macのファイル
+f TEXT/ttxt          9          0 2000-01-01 12:00 ReadMe
+exit 0

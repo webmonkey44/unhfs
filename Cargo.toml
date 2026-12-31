@@ -1,0 +1,11 @@
+[package]
+name = "unhfs"
+version = "0.2.0"
+edition = "2021"
+description = "Extract Classic Macintosh HFS disk images, like tar -x"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

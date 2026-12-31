@@ -1,0 +1,69 @@
+Extracting into out
+Created directory: out/Edge
+Extracted out/Edge/ leading space
+Extracted out/Edge/%Resource Name
+Extracted out/Edge/-dash first
+Extracted out/Edge/__
+Extracted out/Edge/__~2
+Extracted out/Edge/.hidden
+Extracted out/Edge/∕
+Extracted out/Edge/A∕ROSE
+Extracted out/Edge/ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùû
+Extracted out/Edge/ctrl
+Extracted out/Edge/del
+Extracted out/Edge/Diskettekopieën
+Created directory: out/Edge/Folder ƒ
+Extracted out/Edge/Folder ƒ/inside
+Extracted out/Edge/Icon
+Extracted out/Edge/København
+Extracted out/Edge/Mac® Delta ∆
+Extracted out/Edge/option space
+Extracted out/Edge/Price €5
+Extracted out/Edge/Resource Name~2
+Extracted out/Edge/Smˆrg∆sbord
+Extracted out/Edge/star*quest?<pipe|>
+Extracted out/Edge/tab	here
+Extracted out/Edge/ThirtyOneCharacterNameXXXXXXXX1
+Extracted out/Edge/Trade™ bullet• dots…
+Extracted out/Edge/trailing space 
+Extracted out/Edge/UTF-8 Café
+Extracted out/Edge/__~3
+Extracted out/Edge/•Bullet first
+Extracted out/Edge/ Apple logo
+Done.
+exit 0
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image
+9ea2d1e7aa71215dba75b4cf97b541e50fb36898006e79bbc5df4851f8526c21  ./out/Edge/ leading space
+07b684e9dd2faa465470efbbe042c633bed64da83ad370105897cb01d1f14e6e  ./out/Edge/%Resource Name
+62362ace02bd0f570b679172af93f9fc116bb98f077701a1c7fea1fb00b7692d  ./out/Edge/%Resource Name~2
+e4af05e1476079f0b8fb8f490e0968a71ebab5536440aa905efda3107ee5374c  ./out/Edge/-dash first
+bf3087e463128c66ce4632bef97e4a98ff1d3f2821675ac7890def4e546a288f  ./out/Edge/.hidden
+e9d7589f94fb2e2608a4535804ad1361316cc7c02e13c8d6a297142ada611bcc  ./out/Edge/A∕ROSE
+54735928527e2d24c8baf683f925b4cb06668c263db122c83dbf7adcc5c322f0  ./out/Edge/Diskettekopieën
+fdc5fcb46674d04d553e5784f19ad5ddcbac62dbc08197c458e90424d60cf313  ./out/Edge/Folder ƒ/inside
+\0c13236e4d169c6413611625657f00e799e5e2c057d5a71f53a517ab0c2ea6b6  ./out/Edge/Icon\r
+e63794d75593f2d992998346d26d1e933756a05b1926b23be251085e4d87f5b5  ./out/Edge/København
+e4d344b36bc728b6e84e56e07227fabd00cb1ea2c9433276b99d1da173b79800  ./out/Edge/Mac® Delta ∆
+1c30fa7a8572309ba9716e1b03421a3a52e3296eaf16de805e824144f221ca5f  ./out/Edge/Price €5
+0419081c5793edf8978a8a980de9e4f58a29a5819ae083a54c43effbe36d0c83  ./out/Edge/Resource Name~2
+8d55a0c069723c31162fc38d019fdcff83aa74c957db8a2d5acceb6256cb522e  ./out/Edge/Smˆrg∆sbord
+5688bc9810e329e990d263d7ece57a110a70dede6d3e6c0ce17b3fcdffe7e40e  ./out/Edge/ThirtyOneCharacterNameXXXXXXXX1
+0e8b7cd373083aa2bb82c013479d479b4f2d2755d6b80f3e74e04bbaa0f79735  ./out/Edge/Trade™ bullet• dots…
+b1dc5861b075492acf33e6f81f35c5a5c2e203ababd48519b2996dca7c45e210  ./out/Edge/UTF-8 Café
+4a79b35f578fbabd9fea8c6d117f3fee310ec279a70f3c915936bd2b0ec4fd59  ./out/Edge/__
+f00e36cd1ae3976aadceefce932eb208b456f467983d6e3aa77fd252244743ec  ./out/Edge/__~2
+1ba7929e8214dccb972d42b5843c8c1ebd13b2fad8d29bfbeb2851cdff54a0ee  ./out/Edge/__~3
+9d60eb31d6d757b0299ed85eab10dd64e9792a152025c605b4e3a2b10e428e58  ./out/Edge/ctrl
+f30a0129c08943e82c40d2b0d6907d77e6b5f63b90477a4d35d2b3c37b20f2ac  ./out/Edge/del
+87b05561ba27ba43abcd801388d12adec1002b60c8e5eb307989d74b36a57ab2  ./out/Edge/option space
+b5b97d1f273095bf8c2eca300cae88ec8b18204cf37cdd89f26a3f76d4b7518e  ./out/Edge/star*quest?<pipe|>
+a6a22cf6794beffcb5ccc80f0be6e8006f00152130c24253fb0329b114d660d7  ./out/Edge/tab	here
+e93ea3a677e905cda344e99ed846db201811ee638f9c4bcd2cd918ed6722a45b  ./out/Edge/trailing space 
+4d98d46cd7b9e0b619862e28dc5773a1b0c5236367ebca2f55a6b8a122bb4515  ./out/Edge/ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùû
+ecf071a866ac58497f4d3576b8f8a5942357685b03381c292ba2cb4d62f7d0f1  ./out/Edge/•Bullet first
+9498955bf8b747899cb206fd86aa5cbb6a442b8ba315ab61ed357b5d3c375315  ./out/Edge/∕
+4183605b256934b8b32c581f61d8b1f0caf8166a2a05cecc3530b379b2c8df36  ./out/Edge/ Apple logo

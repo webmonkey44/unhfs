@@ -1,0 +1,537 @@
+d                                 2000-01-01 12:00 Deep/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/Level 11 folder name xxxxxxxxx/
+d                                 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/Level 11 folder name xxxxxxxxx/Level 12 folder name xxxxxxxxx/
+f TEXT/ttxt          6          0 2000-01-01 12:00 Deep/Level 01 folder name xxxxxxxxx/Level 02 folder name xxxxxxxxx/Level 03 folder name xxxxxxxxx/Level 04 folder name xxxxxxxxx/Level 05 folder name xxxxxxxxx/Level 06 folder name xxxxxxxxx/Level 07 folder name xxxxxxxxx/Level 08 folder name xxxxxxxxx/Level 09 folder name xxxxxxxxx/Level 10 folder name xxxxxxxxx/Level 11 folder name xxxxxxxxx/Level 12 folder name xxxxxxxxx/bottom
+d                                 2000-01-01 12:00 Edge/
+f TEXT/ttxt         26          0 2000-01-01 12:00 Edge/ leading space
+f TEXT/ttxt         46          0 2000-01-01 12:00 Edge/%Resource Name
+f TEXT/ttxt         32          0 2000-01-01 12:00 Edge/-dash first
+f TEXT/ttxt         22          0 2000-01-01 12:00 Edge/__
+f TEXT/ttxt         23          0 2000-01-01 12:00 Edge/__~2
+f TEXT/ttxt         25          0 2000-01-01 12:00 Edge/.hidden
+f TEXT/ttxt         21          0 2000-01-01 12:00 Edge/∕
+f TEXT/ttxt         20          0 2000-01-01 12:00 Edge/A∕ROSE
+f TEXT/ttxt         35          0 2000-01-01 12:00 Edge/ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùû
+f TEXT/ttxt         30          0 2000-01-01 12:00 Edge/ctrl\001\037
+f TEXT/ttxt         31          0 2000-01-01 12:00 Edge/del\177
+f TEXT/ttxt         41          0 2000-01-01 12:00 Edge/Diskettekopieën
+d                                 2000-01-01 12:00 Edge/Folder ƒ/
+f TEXT/ttxt          5          0 2000-01-01 12:00 Edge/Folder ƒ/inside
+f TEXT/ttxt         28          0 2000-01-01 12:00 Edge/Icon\r
+f TEXT/ttxt         42          0 2000-01-01 12:00 Edge/København
+f TEXT/ttxt         44          0 2000-01-01 12:00 Edge/Mac® Delta ∆
+f TEXT/ttxt         38          0 2000-01-01 12:00 Edge/option space
+f TEXT/ttxt         37          0 2000-01-01 12:00 Edge/Price €5
+f rsrc/RSED         10        300 2000-01-01 12:00 Edge/Resource Name~2
+f TEXT/ttxt         45          0 2000-01-01 12:00 Edge/Smˆrg∆sbord
+f TEXT/ttxt         33          0 2000-01-01 12:00 Edge/star*quest?<pipe|>
+f TEXT/ttxt         29          0 2000-01-01 12:00 Edge/tab\there
+f TEXT/ttxt         34          0 2000-01-01 12:00 Edge/ThirtyOneCharacterNameXXXXXXXX1
+f TEXT/ttxt         39          0 2000-01-01 12:00 Edge/Trade™ bullet• dots…
+f TEXT/ttxt         27          0 2000-01-01 12:00 Edge/trailing space 
+f TEXT/ttxt         43          0 2000-01-01 12:00 Edge/UTF-8 Café
+f TEXT/ttxt         24          0 2000-01-01 12:00 Edge/__~3
+f TEXT/ttxt         40          0 2000-01-01 12:00 Edge/•Bullet first
+f TEXT/ttxt         36          0 2000-01-01 12:00 Edge/ Apple logo
+d                                 2000-01-01 12:00 Forks/
+f APPL/????       4096       2048 2000-01-01 12:00 Forks/both forks
+f TEXT/ttxt       1000          0 2000-01-01 12:00 Forks/data only
+f TEXT/ttxt         10          0 1904-01-01 00:00 Forks/date 1904
+f TEXT/ttxt         10          0 1970-01-01 00:00 Forks/date 1970
+f TEXT/ttxt         10          0 2040-02-06 06:28 Forks/date 2040
+f TEXT/ttxt          0          0 2000-01-01 12:00 Forks/empty
+f BINA/????     153600        512 2000-01-01 12:00 Forks/frag A
+f BINA/????     153600          0 2000-01-01 12:00 Forks/frag B
+f TEXT/ttxt         10          0 2000-01-01 12:00 Forks/invisible
+f TEXT/ttxt         10          0 2000-01-01 12:00 Forks/locked
+f rsrc/RSED          0        700 2000-01-01 12:00 Forks/rsrc only
+f EUD∆/\001\002\177ˇ         10          0 2000-01-01 12:00 Forks/type EUD∆
+d                                 2000-01-01 12:00 Many/
+f TEXT/ttxt          0          0 2000-01-01 12:00 Many/File 000
+f TEXT/ttxt          1          0 2000-01-01 12:00 Many/File 001
+f TEXT/ttxt          2          0 2000-01-01 12:00 Many/File 002
+f TEXT/ttxt          3          0 2000-01-01 12:00 Many/File 003
+f TEXT/ttxt          4          0 2000-01-01 12:00 Many/File 004
+f TEXT/ttxt          5          0 2000-01-01 12:00 Many/File 005
+f TEXT/ttxt          6          0 2000-01-01 12:00 Many/File 006
+f TEXT/ttxt          7          0 2000-01-01 12:00 Many/File 007
+f TEXT/ttxt          8          0 2000-01-01 12:00 Many/File 008
+f TEXT/ttxt          9          0 2000-01-01 12:00 Many/File 009
+f TEXT/ttxt         10          0 2000-01-01 12:00 Many/File 010
+f TEXT/ttxt         11          0 2000-01-01 12:00 Many/File 011
+f TEXT/ttxt         12          0 2000-01-01 12:00 Many/File 012
+f TEXT/ttxt         13          0 2000-01-01 12:00 Many/File 013
+f TEXT/ttxt         14          0 2000-01-01 12:00 Many/File 014
+f TEXT/ttxt         15          0 2000-01-01 12:00 Many/File 015
+f TEXT/ttxt         16          0 2000-01-01 12:00 Many/File 016
+f TEXT/ttxt         17          0 2000-01-01 12:00 Many/File 017
+f TEXT/ttxt         18          0 2000-01-01 12:00 Many/File 018
+f TEXT/ttxt         19          0 2000-01-01 12:00 Many/File 019
+f TEXT/ttxt         20          0 2000-01-01 12:00 Many/File 020
+f TEXT/ttxt         21          0 2000-01-01 12:00 Many/File 021
+f TEXT/ttxt         22          0 2000-01-01 12:00 Many/File 022
+f TEXT/ttxt         23          0 2000-01-01 12:00 Many/File 023
+f TEXT/ttxt         24          0 2000-01-01 12:00 Many/File 024
+f TEXT/ttxt         25          0 2000-01-01 12:00 Many/File 025
+f TEXT/ttxt         26          0 2000-01-01 12:00 Many/File 026
+f TEXT/ttxt         27          0 2000-01-01 12:00 Many/File 027
+f TEXT/ttxt         28          0 2000-01-01 12:00 Many/File 028
+f TEXT/ttxt         29          0 2000-01-01 12:00 Many/File 029
+f TEXT/ttxt         30          0 2000-01-01 12:00 Many/File 030
+f TEXT/ttxt         31          0 2000-01-01 12:00 Many/File 031
+f TEXT/ttxt         32          0 2000-01-01 12:00 Many/File 032
+f TEXT/ttxt         33          0 2000-01-01 12:00 Many/File 033
+f TEXT/ttxt         34          0 2000-01-01 12:00 Many/File 034
+f TEXT/ttxt         35          0 2000-01-01 12:00 Many/File 035
+f TEXT/ttxt         36          0 2000-01-01 12:00 Many/File 036
+f TEXT/ttxt         37          0 2000-01-01 12:00 Many/File 037
+f TEXT/ttxt         38          0 2000-01-01 12:00 Many/File 038
+f TEXT/ttxt         39          0 2000-01-01 12:00 Many/File 039
+f TEXT/ttxt         40          0 2000-01-01 12:00 Many/File 040
+f TEXT/ttxt         41          0 2000-01-01 12:00 Many/File 041
+f TEXT/ttxt         42          0 2000-01-01 12:00 Many/File 042
+f TEXT/ttxt         43          0 2000-01-01 12:00 Many/File 043
+f TEXT/ttxt         44          0 2000-01-01 12:00 Many/File 044
+f TEXT/ttxt         45          0 2000-01-01 12:00 Many/File 045
+f TEXT/ttxt         46          0 2000-01-01 12:00 Many/File 046
+f TEXT/ttxt         47          0 2000-01-01 12:00 Many/File 047
+f TEXT/ttxt         48          0 2000-01-01 12:00 Many/File 048
+f TEXT/ttxt         49          0 2000-01-01 12:00 Many/File 049
+f TEXT/ttxt         50          0 2000-01-01 12:00 Many/File 050
+f TEXT/ttxt         51          0 2000-01-01 12:00 Many/File 051
+f TEXT/ttxt         52          0 2000-01-01 12:00 Many/File 052
+f TEXT/ttxt         53          0 2000-01-01 12:00 Many/File 053
+f TEXT/ttxt         54          0 2000-01-01 12:00 Many/File 054
+f TEXT/ttxt         55          0 2000-01-01 12:00 Many/File 055
+f TEXT/ttxt         56          0 2000-01-01 12:00 Many/File 056
+f TEXT/ttxt         57          0 2000-01-01 12:00 Many/File 057
+f TEXT/ttxt         58          0 2000-01-01 12:00 Many/File 058
+f TEXT/ttxt         59          0 2000-01-01 12:00 Many/File 059
+f TEXT/ttxt         60          0 2000-01-01 12:00 Many/File 060
+f TEXT/ttxt         61          0 2000-01-01 12:00 Many/File 061
+f TEXT/ttxt         62          0 2000-01-01 12:00 Many/File 062
+f TEXT/ttxt         63          0 2000-01-01 12:00 Many/File 063
+f TEXT/ttxt         64          0 2000-01-01 12:00 Many/File 064
+f TEXT/ttxt         65          0 2000-01-01 12:00 Many/File 065
+f TEXT/ttxt         66          0 2000-01-01 12:00 Many/File 066
+f TEXT/ttxt         67          0 2000-01-01 12:00 Many/File 067
+f TEXT/ttxt         68          0 2000-01-01 12:00 Many/File 068
+f TEXT/ttxt         69          0 2000-01-01 12:00 Many/File 069
+f TEXT/ttxt         70          0 2000-01-01 12:00 Many/File 070
+f TEXT/ttxt         71          0 2000-01-01 12:00 Many/File 071
+f TEXT/ttxt         72          0 2000-01-01 12:00 Many/File 072
+f TEXT/ttxt         73          0 2000-01-01 12:00 Many/File 073
+f TEXT/ttxt         74          0 2000-01-01 12:00 Many/File 074
+f TEXT/ttxt         75          0 2000-01-01 12:00 Many/File 075
+f TEXT/ttxt         76          0 2000-01-01 12:00 Many/File 076
+f TEXT/ttxt         77          0 2000-01-01 12:00 Many/File 077
+f TEXT/ttxt         78          0 2000-01-01 12:00 Many/File 078
+f TEXT/ttxt         79          0 2000-01-01 12:00 Many/File 079
+f TEXT/ttxt         80          0 2000-01-01 12:00 Many/File 080
+f TEXT/ttxt         81          0 2000-01-01 12:00 Many/File 081
+f TEXT/ttxt         82          0 2000-01-01 12:00 Many/File 082
+f TEXT/ttxt         83          0 2000-01-01 12:00 Many/File 083
+f TEXT/ttxt         84          0 2000-01-01 12:00 Many/File 084
+f TEXT/ttxt         85          0 2000-01-01 12:00 Many/File 085
+f TEXT/ttxt         86          0 2000-01-01 12:00 Many/File 086
+f TEXT/ttxt         87          0 2000-01-01 12:00 Many/File 087
+f TEXT/ttxt         88          0 2000-01-01 12:00 Many/File 088
+f TEXT/ttxt         89          0 2000-01-01 12:00 Many/File 089
+f TEXT/ttxt         90          0 2000-01-01 12:00 Many/File 090
+f TEXT/ttxt         91          0 2000-01-01 12:00 Many/File 091
+f TEXT/ttxt         92          0 2000-01-01 12:00 Many/File 092
+f TEXT/ttxt         93          0 2000-01-01 12:00 Many/File 093
+f TEXT/ttxt         94          0 2000-01-01 12:00 Many/File 094
+f TEXT/ttxt         95          0 2000-01-01 12:00 Many/File 095
+f TEXT/ttxt         96          0 2000-01-01 12:00 Many/File 096
+f TEXT/ttxt         97          0 2000-01-01 12:00 Many/File 097
+f TEXT/ttxt         98          0 2000-01-01 12:00 Many/File 098
+f TEXT/ttxt         99          0 2000-01-01 12:00 Many/File 099
+f TEXT/ttxt        100          0 2000-01-01 12:00 Many/File 100
+f TEXT/ttxt        101          0 2000-01-01 12:00 Many/File 101
+f TEXT/ttxt        102          0 2000-01-01 12:00 Many/File 102
+f TEXT/ttxt        103          0 2000-01-01 12:00 Many/File 103
+f TEXT/ttxt        104          0 2000-01-01 12:00 Many/File 104
+f TEXT/ttxt        105          0 2000-01-01 12:00 Many/File 105
+f TEXT/ttxt        106          0 2000-01-01 12:00 Many/File 106
+f TEXT/ttxt        107          0 2000-01-01 12:00 Many/File 107
+f TEXT/ttxt        108          0 2000-01-01 12:00 Many/File 108
+f TEXT/ttxt        109          0 2000-01-01 12:00 Many/File 109
+f TEXT/ttxt        110          0 2000-01-01 12:00 Many/File 110
+f TEXT/ttxt        111          0 2000-01-01 12:00 Many/File 111
+f TEXT/ttxt        112          0 2000-01-01 12:00 Many/File 112
+f TEXT/ttxt        113          0 2000-01-01 12:00 Many/File 113
+f TEXT/ttxt        114          0 2000-01-01 12:00 Many/File 114
+f TEXT/ttxt        115          0 2000-01-01 12:00 Many/File 115
+f TEXT/ttxt        116          0 2000-01-01 12:00 Many/File 116
+f TEXT/ttxt        117          0 2000-01-01 12:00 Many/File 117
+f TEXT/ttxt        118          0 2000-01-01 12:00 Many/File 118
+f TEXT/ttxt        119          0 2000-01-01 12:00 Many/File 119
+f TEXT/ttxt        120          0 2000-01-01 12:00 Many/File 120
+f TEXT/ttxt        121          0 2000-01-01 12:00 Many/File 121
+f TEXT/ttxt        122          0 2000-01-01 12:00 Many/File 122
+f TEXT/ttxt        123          0 2000-01-01 12:00 Many/File 123
+f TEXT/ttxt        124          0 2000-01-01 12:00 Many/File 124
+f TEXT/ttxt        125          0 2000-01-01 12:00 Many/File 125
+f TEXT/ttxt        126          0 2000-01-01 12:00 Many/File 126
+f TEXT/ttxt        127          0 2000-01-01 12:00 Many/File 127
+f TEXT/ttxt        128          0 2000-01-01 12:00 Many/File 128
+f TEXT/ttxt        129          0 2000-01-01 12:00 Many/File 129
+f TEXT/ttxt        130          0 2000-01-01 12:00 Many/File 130
+f TEXT/ttxt        131          0 2000-01-01 12:00 Many/File 131
+f TEXT/ttxt        132          0 2000-01-01 12:00 Many/File 132
+f TEXT/ttxt        133          0 2000-01-01 12:00 Many/File 133
+f TEXT/ttxt        134          0 2000-01-01 12:00 Many/File 134
+f TEXT/ttxt        135          0 2000-01-01 12:00 Many/File 135
+f TEXT/ttxt        136          0 2000-01-01 12:00 Many/File 136
+f TEXT/ttxt        137          0 2000-01-01 12:00 Many/File 137
+f TEXT/ttxt        138          0 2000-01-01 12:00 Many/File 138
+f TEXT/ttxt        139          0 2000-01-01 12:00 Many/File 139
+f TEXT/ttxt        140          0 2000-01-01 12:00 Many/File 140
+f TEXT/ttxt        141          0 2000-01-01 12:00 Many/File 141
+f TEXT/ttxt        142          0 2000-01-01 12:00 Many/File 142
+f TEXT/ttxt        143          0 2000-01-01 12:00 Many/File 143
+f TEXT/ttxt        144          0 2000-01-01 12:00 Many/File 144
+f TEXT/ttxt        145          0 2000-01-01 12:00 Many/File 145
+f TEXT/ttxt        146          0 2000-01-01 12:00 Many/File 146
+f TEXT/ttxt        147          0 2000-01-01 12:00 Many/File 147
+f TEXT/ttxt        148          0 2000-01-01 12:00 Many/File 148
+f TEXT/ttxt        149          0 2000-01-01 12:00 Many/File 149
+f TEXT/ttxt        150          0 2000-01-01 12:00 Many/File 150
+f TEXT/ttxt        151          0 2000-01-01 12:00 Many/File 151
+f TEXT/ttxt        152          0 2000-01-01 12:00 Many/File 152
+f TEXT/ttxt        153          0 2000-01-01 12:00 Many/File 153
+f TEXT/ttxt        154          0 2000-01-01 12:00 Many/File 154
+f TEXT/ttxt        155          0 2000-01-01 12:00 Many/File 155
+f TEXT/ttxt        156          0 2000-01-01 12:00 Many/File 156
+f TEXT/ttxt        157          0 2000-01-01 12:00 Many/File 157
+f TEXT/ttxt        158          0 2000-01-01 12:00 Many/File 158
+f TEXT/ttxt        159          0 2000-01-01 12:00 Many/File 159
+f TEXT/ttxt        160          0 2000-01-01 12:00 Many/File 160
+f TEXT/ttxt        161          0 2000-01-01 12:00 Many/File 161
+f TEXT/ttxt        162          0 2000-01-01 12:00 Many/File 162
+f TEXT/ttxt        163          0 2000-01-01 12:00 Many/File 163
+f TEXT/ttxt        164          0 2000-01-01 12:00 Many/File 164
+f TEXT/ttxt        165          0 2000-01-01 12:00 Many/File 165
+f TEXT/ttxt        166          0 2000-01-01 12:00 Many/File 166
+f TEXT/ttxt        167          0 2000-01-01 12:00 Many/File 167
+f TEXT/ttxt        168          0 2000-01-01 12:00 Many/File 168
+f TEXT/ttxt        169          0 2000-01-01 12:00 Many/File 169
+f TEXT/ttxt        170          0 2000-01-01 12:00 Many/File 170
+f TEXT/ttxt        171          0 2000-01-01 12:00 Many/File 171
+f TEXT/ttxt        172          0 2000-01-01 12:00 Many/File 172
+f TEXT/ttxt        173          0 2000-01-01 12:00 Many/File 173
+f TEXT/ttxt        174          0 2000-01-01 12:00 Many/File 174
+f TEXT/ttxt        175          0 2000-01-01 12:00 Many/File 175
+f TEXT/ttxt        176          0 2000-01-01 12:00 Many/File 176
+f TEXT/ttxt        177          0 2000-01-01 12:00 Many/File 177
+f TEXT/ttxt        178          0 2000-01-01 12:00 Many/File 178
+f TEXT/ttxt        179          0 2000-01-01 12:00 Many/File 179
+f TEXT/ttxt        180          0 2000-01-01 12:00 Many/File 180
+f TEXT/ttxt        181          0 2000-01-01 12:00 Many/File 181
+f TEXT/ttxt        182          0 2000-01-01 12:00 Many/File 182
+f TEXT/ttxt        183          0 2000-01-01 12:00 Many/File 183
+f TEXT/ttxt        184          0 2000-01-01 12:00 Many/File 184
+f TEXT/ttxt        185          0 2000-01-01 12:00 Many/File 185
+f TEXT/ttxt        186          0 2000-01-01 12:00 Many/File 186
+f TEXT/ttxt        187          0 2000-01-01 12:00 Many/File 187
+f TEXT/ttxt        188          0 2000-01-01 12:00 Many/File 188
+f TEXT/ttxt        189          0 2000-01-01 12:00 Many/File 189
+f TEXT/ttxt        190          0 2000-01-01 12:00 Many/File 190
+f TEXT/ttxt        191          0 2000-01-01 12:00 Many/File 191
+f TEXT/ttxt        192          0 2000-01-01 12:00 Many/File 192
+f TEXT/ttxt        193          0 2000-01-01 12:00 Many/File 193
+f TEXT/ttxt        194          0 2000-01-01 12:00 Many/File 194
+f TEXT/ttxt        195          0 2000-01-01 12:00 Many/File 195
+f TEXT/ttxt        196          0 2000-01-01 12:00 Many/File 196
+f TEXT/ttxt        197          0 2000-01-01 12:00 Many/File 197
+f TEXT/ttxt        198          0 2000-01-01 12:00 Many/File 198
+f TEXT/ttxt        199          0 2000-01-01 12:00 Many/File 199
+f TEXT/ttxt        200          0 2000-01-01 12:00 Many/File 200
+f TEXT/ttxt        201          0 2000-01-01 12:00 Many/File 201
+f TEXT/ttxt        202          0 2000-01-01 12:00 Many/File 202
+f TEXT/ttxt        203          0 2000-01-01 12:00 Many/File 203
+f TEXT/ttxt        204          0 2000-01-01 12:00 Many/File 204
+f TEXT/ttxt        205          0 2000-01-01 12:00 Many/File 205
+f TEXT/ttxt        206          0 2000-01-01 12:00 Many/File 206
+f TEXT/ttxt        207          0 2000-01-01 12:00 Many/File 207
+f TEXT/ttxt        208          0 2000-01-01 12:00 Many/File 208
+f TEXT/ttxt        209          0 2000-01-01 12:00 Many/File 209
+f TEXT/ttxt        210          0 2000-01-01 12:00 Many/File 210
+f TEXT/ttxt        211          0 2000-01-01 12:00 Many/File 211
+f TEXT/ttxt        212          0 2000-01-01 12:00 Many/File 212
+f TEXT/ttxt        213          0 2000-01-01 12:00 Many/File 213
+f TEXT/ttxt        214          0 2000-01-01 12:00 Many/File 214
+f TEXT/ttxt        215          0 2000-01-01 12:00 Many/File 215
+f TEXT/ttxt        216          0 2000-01-01 12:00 Many/File 216
+f TEXT/ttxt        217          0 2000-01-01 12:00 Many/File 217
+f TEXT/ttxt        218          0 2000-01-01 12:00 Many/File 218
+f TEXT/ttxt        219          0 2000-01-01 12:00 Many/File 219
+f TEXT/ttxt        220          0 2000-01-01 12:00 Many/File 220
+f TEXT/ttxt        221          0 2000-01-01 12:00 Many/File 221
+f TEXT/ttxt        222          0 2000-01-01 12:00 Many/File 222
+f TEXT/ttxt        223          0 2000-01-01 12:00 Many/File 223
+f TEXT/ttxt        224          0 2000-01-01 12:00 Many/File 224
+f TEXT/ttxt        225          0 2000-01-01 12:00 Many/File 225
+f TEXT/ttxt        226          0 2000-01-01 12:00 Many/File 226
+f TEXT/ttxt        227          0 2000-01-01 12:00 Many/File 227
+f TEXT/ttxt        228          0 2000-01-01 12:00 Many/File 228
+f TEXT/ttxt        229          0 2000-01-01 12:00 Many/File 229
+f TEXT/ttxt        230          0 2000-01-01 12:00 Many/File 230
+f TEXT/ttxt        231          0 2000-01-01 12:00 Many/File 231
+f TEXT/ttxt        232          0 2000-01-01 12:00 Many/File 232
+f TEXT/ttxt        233          0 2000-01-01 12:00 Many/File 233
+f TEXT/ttxt        234          0 2000-01-01 12:00 Many/File 234
+f TEXT/ttxt        235          0 2000-01-01 12:00 Many/File 235
+f TEXT/ttxt        236          0 2000-01-01 12:00 Many/File 236
+f TEXT/ttxt        237          0 2000-01-01 12:00 Many/File 237
+f TEXT/ttxt        238          0 2000-01-01 12:00 Many/File 238
+f TEXT/ttxt        239          0 2000-01-01 12:00 Many/File 239
+f TEXT/ttxt        240          0 2000-01-01 12:00 Many/File 240
+f TEXT/ttxt        241          0 2000-01-01 12:00 Many/File 241
+f TEXT/ttxt        242          0 2000-01-01 12:00 Many/File 242
+f TEXT/ttxt        243          0 2000-01-01 12:00 Many/File 243
+f TEXT/ttxt        244          0 2000-01-01 12:00 Many/File 244
+f TEXT/ttxt        245          0 2000-01-01 12:00 Many/File 245
+f TEXT/ttxt        246          0 2000-01-01 12:00 Many/File 246
+f TEXT/ttxt        247          0 2000-01-01 12:00 Many/File 247
+f TEXT/ttxt        248          0 2000-01-01 12:00 Many/File 248
+f TEXT/ttxt        249          0 2000-01-01 12:00 Many/File 249
+f TEXT/ttxt        250          0 2000-01-01 12:00 Many/File 250
+f TEXT/ttxt        251          0 2000-01-01 12:00 Many/File 251
+f TEXT/ttxt        252          0 2000-01-01 12:00 Many/File 252
+f TEXT/ttxt        253          0 2000-01-01 12:00 Many/File 253
+f TEXT/ttxt        254          0 2000-01-01 12:00 Many/File 254
+f TEXT/ttxt        255          0 2000-01-01 12:00 Many/File 255
+f TEXT/ttxt        256          0 2000-01-01 12:00 Many/File 256
+f TEXT/ttxt        257          0 2000-01-01 12:00 Many/File 257
+f TEXT/ttxt        258          0 2000-01-01 12:00 Many/File 258
+f TEXT/ttxt        259          0 2000-01-01 12:00 Many/File 259
+f TEXT/ttxt        260          0 2000-01-01 12:00 Many/File 260
+f TEXT/ttxt        261          0 2000-01-01 12:00 Many/File 261
+f TEXT/ttxt        262          0 2000-01-01 12:00 Many/File 262
+f TEXT/ttxt        263          0 2000-01-01 12:00 Many/File 263
+f TEXT/ttxt        264          0 2000-01-01 12:00 Many/File 264
+f TEXT/ttxt        265          0 2000-01-01 12:00 Many/File 265
+f TEXT/ttxt        266          0 2000-01-01 12:00 Many/File 266
+f TEXT/ttxt        267          0 2000-01-01 12:00 Many/File 267
+f TEXT/ttxt        268          0 2000-01-01 12:00 Many/File 268
+f TEXT/ttxt        269          0 2000-01-01 12:00 Many/File 269
+f TEXT/ttxt        270          0 2000-01-01 12:00 Many/File 270
+f TEXT/ttxt        271          0 2000-01-01 12:00 Many/File 271
+f TEXT/ttxt        272          0 2000-01-01 12:00 Many/File 272
+f TEXT/ttxt        273          0 2000-01-01 12:00 Many/File 273
+f TEXT/ttxt        274          0 2000-01-01 12:00 Many/File 274
+f TEXT/ttxt        275          0 2000-01-01 12:00 Many/File 275
+f TEXT/ttxt        276          0 2000-01-01 12:00 Many/File 276
+f TEXT/ttxt        277          0 2000-01-01 12:00 Many/File 277
+f TEXT/ttxt        278          0 2000-01-01 12:00 Many/File 278
+f TEXT/ttxt        279          0 2000-01-01 12:00 Many/File 279
+f TEXT/ttxt        280          0 2000-01-01 12:00 Many/File 280
+f TEXT/ttxt        281          0 2000-01-01 12:00 Many/File 281
+f TEXT/ttxt        282          0 2000-01-01 12:00 Many/File 282
+f TEXT/ttxt        283          0 2000-01-01 12:00 Many/File 283
+f TEXT/ttxt        284          0 2000-01-01 12:00 Many/File 284
+f TEXT/ttxt        285          0 2000-01-01 12:00 Many/File 285
+f TEXT/ttxt        286          0 2000-01-01 12:00 Many/File 286
+f TEXT/ttxt        287          0 2000-01-01 12:00 Many/File 287
+f TEXT/ttxt        288          0 2000-01-01 12:00 Many/File 288
+f TEXT/ttxt        289          0 2000-01-01 12:00 Many/File 289
+f TEXT/ttxt        290          0 2000-01-01 12:00 Many/File 290
+f TEXT/ttxt        291          0 2000-01-01 12:00 Many/File 291
+f TEXT/ttxt        292          0 2000-01-01 12:00 Many/File 292
+f TEXT/ttxt        293          0 2000-01-01 12:00 Many/File 293
+f TEXT/ttxt        294          0 2000-01-01 12:00 Many/File 294
+f TEXT/ttxt        295          0 2000-01-01 12:00 Many/File 295
+f TEXT/ttxt        296          0 2000-01-01 12:00 Many/File 296
+f TEXT/ttxt        297          0 2000-01-01 12:00 Many/File 297
+f TEXT/ttxt        298          0 2000-01-01 12:00 Many/File 298
+f TEXT/ttxt        299          0 2000-01-01 12:00 Many/File 299
+f TEXT/ttxt        300          0 2000-01-01 12:00 Many/File 300
+f TEXT/ttxt        301          0 2000-01-01 12:00 Many/File 301
+f TEXT/ttxt        302          0 2000-01-01 12:00 Many/File 302
+f TEXT/ttxt        303          0 2000-01-01 12:00 Many/File 303
+f TEXT/ttxt        304          0 2000-01-01 12:00 Many/File 304
+f TEXT/ttxt        305          0 2000-01-01 12:00 Many/File 305
+f TEXT/ttxt        306          0 2000-01-01 12:00 Many/File 306
+f TEXT/ttxt        307          0 2000-01-01 12:00 Many/File 307
+f TEXT/ttxt        308          0 2000-01-01 12:00 Many/File 308
+f TEXT/ttxt        309          0 2000-01-01 12:00 Many/File 309
+f TEXT/ttxt        310          0 2000-01-01 12:00 Many/File 310
+f TEXT/ttxt        311          0 2000-01-01 12:00 Many/File 311
+f TEXT/ttxt        312          0 2000-01-01 12:00 Many/File 312
+f TEXT/ttxt        313          0 2000-01-01 12:00 Many/File 313
+f TEXT/ttxt        314          0 2000-01-01 12:00 Many/File 314
+f TEXT/ttxt        315          0 2000-01-01 12:00 Many/File 315
+f TEXT/ttxt        316          0 2000-01-01 12:00 Many/File 316
+f TEXT/ttxt        317          0 2000-01-01 12:00 Many/File 317
+f TEXT/ttxt        318          0 2000-01-01 12:00 Many/File 318
+f TEXT/ttxt        319          0 2000-01-01 12:00 Many/File 319
+f TEXT/ttxt        320          0 2000-01-01 12:00 Many/File 320
+f TEXT/ttxt        321          0 2000-01-01 12:00 Many/File 321
+f TEXT/ttxt        322          0 2000-01-01 12:00 Many/File 322
+f TEXT/ttxt        323          0 2000-01-01 12:00 Many/File 323
+f TEXT/ttxt        324          0 2000-01-01 12:00 Many/File 324
+f TEXT/ttxt        325          0 2000-01-01 12:00 Many/File 325
+f TEXT/ttxt        326          0 2000-01-01 12:00 Many/File 326
+f TEXT/ttxt        327          0 2000-01-01 12:00 Many/File 327
+f TEXT/ttxt        328          0 2000-01-01 12:00 Many/File 328
+f TEXT/ttxt        329          0 2000-01-01 12:00 Many/File 329
+f TEXT/ttxt        330          0 2000-01-01 12:00 Many/File 330
+f TEXT/ttxt        331          0 2000-01-01 12:00 Many/File 331
+f TEXT/ttxt        332          0 2000-01-01 12:00 Many/File 332
+f TEXT/ttxt        333          0 2000-01-01 12:00 Many/File 333
+f TEXT/ttxt        334          0 2000-01-01 12:00 Many/File 334
+f TEXT/ttxt        335          0 2000-01-01 12:00 Many/File 335
+f TEXT/ttxt        336          0 2000-01-01 12:00 Many/File 336
+f TEXT/ttxt        337          0 2000-01-01 12:00 Many/File 337
+f TEXT/ttxt        338          0 2000-01-01 12:00 Many/File 338
+f TEXT/ttxt        339          0 2000-01-01 12:00 Many/File 339
+f TEXT/ttxt        340          0 2000-01-01 12:00 Many/File 340
+f TEXT/ttxt        341          0 2000-01-01 12:00 Many/File 341
+f TEXT/ttxt        342          0 2000-01-01 12:00 Many/File 342
+f TEXT/ttxt        343          0 2000-01-01 12:00 Many/File 343
+f TEXT/ttxt        344          0 2000-01-01 12:00 Many/File 344
+f TEXT/ttxt        345          0 2000-01-01 12:00 Many/File 345
+f TEXT/ttxt        346          0 2000-01-01 12:00 Many/File 346
+f TEXT/ttxt        347          0 2000-01-01 12:00 Many/File 347
+f TEXT/ttxt        348          0 2000-01-01 12:00 Many/File 348
+f TEXT/ttxt        349          0 2000-01-01 12:00 Many/File 349
+f TEXT/ttxt        350          0 2000-01-01 12:00 Many/File 350
+f TEXT/ttxt        351          0 2000-01-01 12:00 Many/File 351
+f TEXT/ttxt        352          0 2000-01-01 12:00 Many/File 352
+f TEXT/ttxt        353          0 2000-01-01 12:00 Many/File 353
+f TEXT/ttxt        354          0 2000-01-01 12:00 Many/File 354
+f TEXT/ttxt        355          0 2000-01-01 12:00 Many/File 355
+f TEXT/ttxt        356          0 2000-01-01 12:00 Many/File 356
+f TEXT/ttxt        357          0 2000-01-01 12:00 Many/File 357
+f TEXT/ttxt        358          0 2000-01-01 12:00 Many/File 358
+f TEXT/ttxt        359          0 2000-01-01 12:00 Many/File 359
+f TEXT/ttxt        360          0 2000-01-01 12:00 Many/File 360
+f TEXT/ttxt        361          0 2000-01-01 12:00 Many/File 361
+f TEXT/ttxt        362          0 2000-01-01 12:00 Many/File 362
+f TEXT/ttxt        363          0 2000-01-01 12:00 Many/File 363
+f TEXT/ttxt        364          0 2000-01-01 12:00 Many/File 364
+f TEXT/ttxt        365          0 2000-01-01 12:00 Many/File 365
+f TEXT/ttxt        366          0 2000-01-01 12:00 Many/File 366
+f TEXT/ttxt        367          0 2000-01-01 12:00 Many/File 367
+f TEXT/ttxt        368          0 2000-01-01 12:00 Many/File 368
+f TEXT/ttxt        369          0 2000-01-01 12:00 Many/File 369
+f TEXT/ttxt        370          0 2000-01-01 12:00 Many/File 370
+f TEXT/ttxt        371          0 2000-01-01 12:00 Many/File 371
+f TEXT/ttxt        372          0 2000-01-01 12:00 Many/File 372
+f TEXT/ttxt        373          0 2000-01-01 12:00 Many/File 373
+f TEXT/ttxt        374          0 2000-01-01 12:00 Many/File 374
+f TEXT/ttxt        375          0 2000-01-01 12:00 Many/File 375
+f TEXT/ttxt        376          0 2000-01-01 12:00 Many/File 376
+f TEXT/ttxt        377          0 2000-01-01 12:00 Many/File 377
+f TEXT/ttxt        378          0 2000-01-01 12:00 Many/File 378
+f TEXT/ttxt        379          0 2000-01-01 12:00 Many/File 379
+f TEXT/ttxt        380          0 2000-01-01 12:00 Many/File 380
+f TEXT/ttxt        381          0 2000-01-01 12:00 Many/File 381
+f TEXT/ttxt        382          0 2000-01-01 12:00 Many/File 382
+f TEXT/ttxt        383          0 2000-01-01 12:00 Many/File 383
+f TEXT/ttxt        384          0 2000-01-01 12:00 Many/File 384
+f TEXT/ttxt        385          0 2000-01-01 12:00 Many/File 385
+f TEXT/ttxt        386          0 2000-01-01 12:00 Many/File 386
+f TEXT/ttxt        387          0 2000-01-01 12:00 Many/File 387
+f TEXT/ttxt        388          0 2000-01-01 12:00 Many/File 388
+f TEXT/ttxt        389          0 2000-01-01 12:00 Many/File 389
+f TEXT/ttxt        390          0 2000-01-01 12:00 Many/File 390
+f TEXT/ttxt        391          0 2000-01-01 12:00 Many/File 391
+f TEXT/ttxt        392          0 2000-01-01 12:00 Many/File 392
+f TEXT/ttxt        393          0 2000-01-01 12:00 Many/File 393
+f TEXT/ttxt        394          0 2000-01-01 12:00 Many/File 394
+f TEXT/ttxt        395          0 2000-01-01 12:00 Many/File 395
+f TEXT/ttxt        396          0 2000-01-01 12:00 Many/File 396
+f TEXT/ttxt        397          0 2000-01-01 12:00 Many/File 397
+f TEXT/ttxt        398          0 2000-01-01 12:00 Many/File 398
+f TEXT/ttxt        399          0 2000-01-01 12:00 Many/File 399
+d                                 2000-01-01 12:00 Many/Folder 00/
+d                                 2000-01-01 12:00 Many/Folder 01/
+d                                 2000-01-01 12:00 Many/Folder 02/
+d                                 2000-01-01 12:00 Many/Folder 03/
+d                                 2000-01-01 12:00 Many/Folder 04/
+d                                 2000-01-01 12:00 Many/Folder 05/
+d                                 2000-01-01 12:00 Many/Folder 06/
+d                                 2000-01-01 12:00 Many/Folder 07/
+d                                 2000-01-01 12:00 Many/Folder 08/
+d                                 2000-01-01 12:00 Many/Folder 09/
+d                                 2000-01-01 12:00 Many/Folder 10/
+d                                 2000-01-01 12:00 Many/Folder 11/
+d                                 2000-01-01 12:00 Many/Folder 12/
+d                                 2000-01-01 12:00 Many/Folder 13/
+d                                 2000-01-01 12:00 Many/Folder 14/
+d                                 2000-01-01 12:00 Many/Folder 15/
+d                                 2000-01-01 12:00 Many/Folder 16/
+d                                 2000-01-01 12:00 Many/Folder 17/
+d                                 2000-01-01 12:00 Many/Folder 18/
+d                                 2000-01-01 12:00 Many/Folder 19/
+d                                 2000-01-01 12:00 Many/Folder 20/
+d                                 2000-01-01 12:00 Many/Folder 21/
+d                                 2000-01-01 12:00 Many/Folder 22/
+d                                 2000-01-01 12:00 Many/Folder 23/
+d                                 2000-01-01 12:00 Many/Folder 24/
+d                                 2000-01-01 12:00 Many/Folder 25/
+d                                 2000-01-01 12:00 Many/Folder 26/
+d                                 2000-01-01 12:00 Many/Folder 27/
+d                                 2000-01-01 12:00 Many/Folder 28/
+d                                 2000-01-01 12:00 Many/Folder 29/
+d                                 2000-01-01 12:00 Many/Folder 30/
+d                                 2000-01-01 12:00 Many/Folder 31/
+d                                 2000-01-01 12:00 Many/Folder 32/
+d                                 2000-01-01 12:00 Many/Folder 33/
+d                                 2000-01-01 12:00 Many/Folder 34/
+d                                 2000-01-01 12:00 Many/Folder 35/
+d                                 2000-01-01 12:00 Many/Folder 36/
+d                                 2000-01-01 12:00 Many/Folder 37/
+d                                 2000-01-01 12:00 Many/Folder 38/
+d                                 2000-01-01 12:00 Many/Folder 39/
+d                                 2000-01-01 12:00 Scripts/
+d                                 2000-01-01 12:00 Scripts/flagged/
+f TEXT/ttxt        104          0 2000-01-01 12:00 Scripts/flagged/اقرأني
+f TEXT/ttxt        109          0 2000-01-01 12:00 Scripts/flagged/请先阅读
+f TEXT/ttxt        100          0 2000-01-01 12:00 Scripts/flagged/Café crème brûlée
+d                                 2000-01-01 12:00 Scripts/flagged/資料/
+f TEXT/ttxt         10          0 2000-01-01 12:00 Scripts/flagged/資料/説明書
+f TEXT/ttxt        107          0 2000-01-01 12:00 Scripts/flagged/Прочтите меня
+f TEXT/ttxt        101          0 2000-01-01 12:00 Scripts/flagged/日本語のファイル
+f TEXT/ttxt        110          0 2000-01-01 12:00 Scripts/flagged/Kilka słów o pliku
+f TEXT/ttxt        108          0 2000-01-01 12:00 Scripts/flagged/อ่านก่อน
+f TEXT/ttxt        106          0 2000-01-01 12:00 Scripts/flagged/Διάβασέ με
+f TEXT/ttxt        102          0 2000-01-01 12:00 Scripts/flagged/請先閱讀
+f TEXT/ttxt        103          0 2000-01-01 12:00 Scripts/flagged/읽어보기
+f TEXT/ttxt        105          0 2000-01-01 12:00 Scripts/flagged/קרא אותי
+d                                 2000-01-01 12:00 Scripts/unflagged/
+f TEXT/ttxt        104          0 2000-01-01 12:00 Scripts/unflagged/اقرأني
+f TEXT/ttxt        109          0 2000-01-01 12:00 Scripts/unflagged/请先阅读
+f TEXT/ttxt        100          0 2000-01-01 12:00 Scripts/unflagged/Café crème brûlée
+f TEXT/ttxt        112          0 2000-01-01 12:00 Scripts/unflagged/Dosya Hakkında
+f TEXT/ttxt        107          0 2000-01-01 12:00 Scripts/unflagged/Прочтите меня
+f TEXT/ttxt        101          0 2000-01-01 12:00 Scripts/unflagged/日本語のファイル
+f TEXT/ttxt        110          0 2000-01-01 12:00 Scripts/unflagged/Kilka słów o pliku
+f TEXT/ttxt        108          0 2000-01-01 12:00 Scripts/unflagged/อ่านก่อน
+f TEXT/ttxt        114          0 2000-01-01 12:00 Scripts/unflagged/Øcoalæ
+f TEXT/ttxt        113          0 2000-01-01 12:00 Scripts/unflagged/Pročitaj
+f TEXT/ttxt        106          0 2000-01-01 12:00 Scripts/unflagged/Διάβασέ με
+f TEXT/ttxt        102          0 2000-01-01 12:00 Scripts/unflagged/請先閱讀
+f TEXT/ttxt        103          0 2000-01-01 12:00 Scripts/unflagged/읽어보기
+f TEXT/ttxt        111          0 2000-01-01 12:00 Scripts/unflagged/Şjóıhátíı
+f TEXT/ttxt        105          0 2000-01-01 12:00 Scripts/unflagged/קרא אותי
+f TEXT/ttxt        115          0 2000-01-01 12:00 Scripts/unflagged/گزارش
+exit 0
+3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
+fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr
+9bdbc687327b5a46b63d89f044703176c46d032992d603e32827f35b7ac9cf5f  ./d/edge.hda
+e8ec39183f29521ce61cd39186ecd84bbe5589fab614292163bb229ec218ee2c  ./d/edge.hfs
+568b2d9760687723eb278d081ccd6ad66aaf402ad1d6787b3d1ca5356c7f3a13  ./d/edge.image
