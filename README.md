@@ -34,6 +34,7 @@ See "tohfs" below.
   CDs (.iso, .toast, .cdr), hybrid CDs
 
 The volume is read in place; nothing is copied to a temporary file.
+Compressed images are read too (Rust only, see "Compression").
 `--convert` writes the bare volume to IMAGE.hfs (or `-O FILE`). MFS,
 HFS+ and compressed Disk Copy 6 (NDIF) images are not supported.
 
@@ -56,8 +57,10 @@ that system language would show them.
 
 ## tohfs
 
-    tohfs [options] DIR OUTPUT
+    tohfs [options] DIR [OUTPUT]
 
+Without OUTPUT the image is DIR's name plus .hfs, or the suffix of the
+`-f` format.
 NAME and %NAME in DIR become one file with a data and a resource
 fork. The format comes from OUTPUT's extension (.hfs .dsk raw, .image
 .img DiskCopy 4.2, .hda .hdv partitioned hard disk, .cdr .iso .toast
@@ -80,12 +83,39 @@ smallest that fits (at least 800K) unless `--size` or `--free` is given.
   Macs; New World Macs need only the blessed folder.
 - The same input gives the same bytes.
 
-Limits: forks over 2 GB are refused (Mac OS cannot open them). The
-image is built in memory, so a volume needs that much RAM.
-Partitioned images
-have no driver partition (Apple's drivers cannot be shipped):
+Limits: forks over 2 GB are refused (Mac OS cannot open them).
+Partitioned images have no driver partition (Apple's drivers cannot be shipped):
 SheepShaver and Basilisk II mount them, Mac OS 9 on a real or QEMU IDE
 disk does not. Use .cdr/.iso for QEMU, raw or .image for Mini vMac.
+
+## Compression
+
+Rust only; like tar, the work is done by the installed programs.
+
+    tohfs -z Disk                  Disk.hfs.gz   (cat Disk.hfs | gzip)
+    tohfs -J -f dc42 Disk          Disk.image.xz
+    tohfs -a Disk Disk.image.7z    by suffix: .gz .xz .zip .7z
+    unhfs Disk.image.gz            detected by content, any name
+
+- `-z`/`--gzip`, `-J`/`--xz`, `-I PROG`/`--use-compress-program PROG`:
+  as tar. tohfs runs `PROG [-N]`, unhfs runs `PROG -d`. `-z` output is
+  byte for byte `gzip` reading a pipe (mtime 0), as tar's is.
+- `--zip`, `--7z`: the image is one member, named after OUTPUT less the
+  suffix, dated by SOURCE_DATE_EPOCH or now; the same input gives the
+  same archive. Writing zip needs zip; reading uses unzip, else 7-Zip.
+  7z uses 7zz, 7z, 7za or
+  7zr. unhfs reads the only member, else the first with an image
+  suffix, else `--member NAME`.
+- `-0`..`-9`: compression level (tohfs).
+- With `-z`, `-J`, `--zip` or `--7z` a missing suffix is added to
+  OUTPUT, as gzip and zip do. `-` writes to standard output (not 7z).
+- A missing program is reported by name; nothing is written.
+
+Memory: unhfs keeps a decompressed image in memory and tohfs builds an
+image in memory while it fits in half of the free memory (or
+`UNHFS_MEMORY`, e.g. `64M`). Bigger ones go to disk: unhfs to a deleted
+temporary file in TMPDIR (a tmpfs is skipped, as it is memory too),
+tohfs straight into OUTPUT. The output is the same either way.
 
 ## Tests
 
@@ -101,7 +131,8 @@ file, a 12-level path, a multi-level catalog and 1904/2040 dates.
 
 tests/tohfs.sh checks tohfs: every test disk is extracted, rebuilt in
 each format and extracted again; files and tree must match, with both
-readers when given:
+readers when given. It also checks compression for the installed
+tools, and that the disk and memory paths give the same bytes:
 
     tests/tohfs.sh target/release/tohfs target/release/unhfs build/unhfs
 

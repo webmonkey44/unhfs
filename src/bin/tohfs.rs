@@ -9,14 +9,18 @@ use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::MetadataExt;
 use std::process::exit;
-use unhfs::hfsw::{self, Item, Options};
+use unhfs::compress::{self, Method};
+use unhfs::hfsw::{self, FileSink, Fork, Item, Options};
 use unhfs::image::{self, Format};
 use unhfs::json::{self, Value};
 use unhfs::macenc::{self, MacEncoding};
 
 const USAGE: &str = "\
-Usage: tohfs [options] DIR OUTPUT   (OUTPUT - = standard output)
+Usage: tohfs [options] DIR [OUTPUT]   (OUTPUT - = standard output)
 Make an HFS disk image from DIR (NAME = data fork, %NAME = resource fork).
+Without OUTPUT the image is DIR's name + .hfs (or the -f format's suffix).
+With -z, -J, --zip or --7z, a missing .gz, .xz, .zip or .7z is added to
+the name, as gzip, xz, zip and 7z do.
 
 Options:
   -f, --format FMT  raw, dc42, hda or cdr (default: from OUTPUT's extension:
@@ -31,6 +35,15 @@ Options:
   -t, --tjson FILE  unhfs --tjson tree file: exact names, scripts, types,
                     creators and dates
       --locked      Mark the volume locked (as on CDs)
+  -z, --gzip        Compress with gzip, as tar -z
+  -J, --xz          Compress with xz, as tar -J
+      --zip         Put the image in a zip archive (needs zip)
+      --7z          Put the image in a 7z archive (needs 7-Zip: 7zz, 7z,
+                    7za or 7zr)
+  -a, --auto-compress  Choose from OUTPUT's suffix: .gz .xz .zip .7z
+  -I, --use-compress-program PROG  Compress with PROG, as tar -I
+  -0 ... -9         Compression level, passed on in the program's own
+                    form (gzip/xz/zip -N, 7z -mxN); default: its own
   -b, --boot IMAGE  Copy the boot blocks from IMAGE (any format unhfs reads),
                     so 68k and Old World Macs can start from the disk
       --no-bless    Do not bless the System Folder (by default the folder
@@ -39,7 +52,9 @@ Options:
   -h, --help        Show this help
 
 Dates are file mtimes unless SOURCE_DATE_EPOCH is set. Output depends only
-on the input: the same folder gives the same bytes.
+on the input: the same folder gives the same bytes. Images bigger than half
+the free memory (or UNHFS_MEMORY) are built on disk: in OUTPUT itself, or in
+a temporary file when compressing.
 ";
 
 fn die(msg: &str) -> ! {
@@ -311,13 +326,16 @@ impl Ctx<'_> {
                 self.walk(root, &urel, k);
             } else {
                 it.dir = false;
-                it.data = fs::read(&path).unwrap_or_else(|e| die(&format!("{}: {}", path, e)));
+                // Read when the volume is written, not now: a big folder
+                // need not fit in memory.
+                it.data = Fork::File(path.clone().into(), md.len());
                 let rpath = match urel.rsplit_once('/') {
                     Some((d, f)) => format!("{}/{}/%{}", root, d, f),
                     None => format!("{}/%{}", root, urel),
                 };
                 if names.contains(&[b"%".as_slice(), raw].concat()) {
-                    it.rsrc = fs::read(&rpath).unwrap_or_else(|e| die(&format!("{}: {}", rpath, e)));
+                    let n = fs::metadata(&rpath).unwrap_or_else(|e| die(&format!("{}: {}", rpath, e))).len();
+                    it.rsrc = Fork::File(rpath.clone().into(), n);
                 }
                 match meta {
                     Some(m) => {
@@ -326,7 +344,7 @@ impl Ctx<'_> {
                     }
                     None => (it.type_code, it.creator) = guess_type(uname),
                 }
-                if it.data.len() > i32::MAX as usize || it.rsrc.len() > i32::MAX as usize {
+                if it.data.len() > i32::MAX as u64 || it.rsrc.len() > i32::MAX as u64 {
                     die(&format!("{}: over 2 GB, too large for Mac OS", path));
                 }
                 if self.verbose {
@@ -408,6 +426,7 @@ fn main() {
     let (mut vname, mut tjson, mut encoding): (Option<String>, Option<String>, Option<String>) = (None, None, None);
     let (mut size, mut free, mut locked, mut verbose) = (0u64, 0u64, false, false);
     let (mut boot, mut bless) = (None::<String>, true);
+    let (mut method, mut auto, mut level): (Option<Method>, bool, Option<u8>) = (None, false, None);
     let mut pos: Vec<String> = Vec::new();
     let mut i = 0;
     while i < args.len() {
@@ -438,6 +457,15 @@ fn main() {
             "-e" | "--encoding" => encoding = Some(val()),
             "-t" | "--tjson" | "--json-file-tree" => tjson = Some(val()),
             "--locked" => locked = true,
+            "-z" | "--gzip" => method = Some(Method::Gzip),
+            "-J" | "--xz" => method = Some(Method::Xz),
+            "--zip" => method = Some(Method::Zip),
+            "--7z" => method = Some(Method::SevenZip),
+            "-a" | "--auto-compress" => auto = true,
+            "-I" | "--use-compress-program" => method = Some(Method::Program(val())),
+            _ if a.len() == 2 && a.starts_with('-') && a.as_bytes()[1].is_ascii_digit() => {
+                level = Some(a.as_bytes()[1] - b'0')
+            }
             "-b" | "--boot" => boot = Some(val()),
             "--no-bless" => bless = false,
             "-v" | "--verbose" => verbose = true,
@@ -446,12 +474,39 @@ fn main() {
         }
         i += 1;
     }
-    if pos.len() != 2 {
+    if pos.is_empty() || pos.len() > 2 {
         eprint!("{}", USAGE);
         exit(2);
     }
-    let (dir, out) = (pos[0].trim_end_matches('/').to_string(), pos[1].clone());
+    let dir = pos[0].trim_end_matches('/').to_string();
     let dir = if dir.is_empty() { "/".to_string() } else { dir };
+    let mut out = match pos.get(1) {
+        Some(o) => o.clone(),
+        None => {
+            let base = fs::canonicalize(&dir)
+                .ok()
+                .and_then(|p| p.file_name().map(|f| f.to_string_lossy().into_owned()))
+                .unwrap_or_else(|| "Untitled".to_string());
+            format!("{}.{}", base, ext_of(format.unwrap_or(Format::Raw)))
+        }
+    };
+    if auto && method.is_none() {
+        method = compress::by_suffix(&out);
+    }
+    // gzip and xz always add their suffix, zip and 7z when the name has
+    // none: so does tohfs. "-I PROG" has no known suffix.
+    let want = match method {
+        Some(Method::Gzip) => Some(".gz"),
+        Some(Method::Xz) => Some(".xz"),
+        Some(Method::Zip) => Some(".zip"),
+        Some(Method::SevenZip) => Some(".7z"),
+        _ => None,
+    };
+    if let Some(suf) = want {
+        if out != "-" && !out.to_ascii_lowercase().ends_with(suf) {
+            out.push_str(suf);
+        }
+    }
     let format = format.unwrap_or_else(|| Format::by_path(&out));
     if !fs::metadata(&dir).map(|m| m.is_dir()).unwrap_or(false) {
         die(&format!("{}: not a folder", dir));
@@ -509,25 +564,80 @@ fn main() {
     }
     let boot = boot.map(|f| read_boot(&f));
     let opt = Options { size, free, locked, bless, boot };
-    let vol = hfsw::build(&ctx.items, &opt).unwrap_or_else(|e| die(&e.to_string()));
-    let img = image::wrap(&vol, &ctx.items[0].name, format);
-    if out == "-" {
-        use std::io::Write;
-        let mut so = std::io::stdout().lock();
-        if so.write_all(&img).and_then(|_| so.flush()).is_err() {
-            die("cannot write to standard output");
+    let vname = ctx.items[0].name.clone();
+    // Name inside a zip or 7z: OUTPUT's name without the archive suffix.
+    let member = {
+        let b = out.rsplit('/').next().unwrap_or(&out).to_string();
+        let st = String::from_utf8_lossy(compress::strip_suffix(b.as_bytes())).into_owned();
+        if out == "-" || st.is_empty() { format!("image.{}", ext_of(format)) } else { st }
+    };
+    let mtime = ctx.items[0].modify_time;
+
+    // In memory if it fits, else on disk.
+    let data_bytes: u64 = ctx.items.iter().map(|i| i.data.len() + i.rsrc.len()).sum();
+    let on_disk = data_bytes + size > compress::memory_limit();
+    let vol_len;
+    if !on_disk {
+        let vol = hfsw::build(&ctx.items, &opt).unwrap_or_else(|e| die(&e.to_string()));
+        vol_len = vol.len() as u64;
+        let img = image::wrap(&vol, &vname, format);
+        drop(vol);
+        emit(&mut std::io::Cursor::new(img), method.as_ref(), level, &out, &member, mtime);
+    } else {
+        let direct = method.is_none() && out != "-";
+        let file = if direct {
+            fs::File::options().read(true).write(true).create(true).truncate(true).open(&out)
+        } else {
+            compress::disk_temp()
         }
+        .unwrap_or_else(|e| die(&format!("{}: {}", out, e)));
+        let mut sink = FileSink { file, base: image::prefix_len(format) };
+        vol_len = hfsw::build_into(&ctx.items, &opt, &mut sink).unwrap_or_else(|e| die(&e.to_string()));
+        image::finish_file(&mut sink.file, vol_len, &vname, format).unwrap_or_else(|e| die(&format!("{}: {}", out, e)));
+        if !direct {
+            use std::io::{Seek, SeekFrom};
+            sink.file.seek(SeekFrom::Start(0)).unwrap_or_else(|e| die(&e.to_string()));
+            emit(&mut sink.file, method.as_ref(), level, &out, &member, mtime);
+        }
+    }
+    if out == "-" {
         return;
     }
-    fs::write(&out, &img).unwrap_or_else(|e| die(&format!("{}: {}", out, e)));
     let files = ctx.items.iter().filter(|i| !i.dir).count();
     let dirs = ctx.items.len() - files - 1;
+    let how = method.map(|m| format!(", {}", m.name())).unwrap_or_default();
     println!(
-        "Wrote {} ({:?}, {} K volume): {} files, {} folders",
+        "Wrote {} ({:?}{}, {} K volume): {} files, {} folders",
         out,
         format,
-        vol.len() / 1024,
+        how,
+        vol_len / 1024,
         files,
         dirs
     );
+}
+
+fn ext_of(f: Format) -> &'static str {
+    match f {
+        Format::Raw => "hfs",
+        Format::Dc42 => "image",
+        Format::Hda => "hda",
+        Format::Cdr => "cdr",
+    }
+}
+
+/// The finished image to OUT: through METHOD if any, else as is.
+fn emit(img: &mut dyn std::io::Read, method: Option<&Method>, level: Option<u8>, out: &str, member: &str, mtime: i64) {
+    use std::io::Write;
+    let r = match method {
+        Some(m) => compress::compress(img, m, level, out, member, mtime),
+        None if out == "-" => {
+            let mut so = std::io::stdout().lock();
+            std::io::copy(img, &mut so).and_then(|_| so.flush())
+        }
+        None => fs::File::create(out).and_then(|mut f| std::io::copy(img, &mut f).map(|_| ())),
+    };
+    if let Err(e) = r {
+        die(&format!("{}: {}", out, e));
+    }
 }

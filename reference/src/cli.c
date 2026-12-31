@@ -128,6 +128,22 @@ parse_arguments(
 
                 opts->directory = argv[i];
             }
+            else if (strcmp(argv[i], "-z") == 0 ||
+                     strcmp(argv[i], "--gzip") == 0 ||
+                     strcmp(argv[i], "-J") == 0 ||
+                     strcmp(argv[i], "--xz") == 0 ||
+                     strcmp(argv[i], "--zip") == 0 ||
+                     strcmp(argv[i], "--7z") == 0 ||
+                     strcmp(argv[i], "--member") == 0 ||
+                     strcmp(argv[i], "-I") == 0 ||
+                     strncmp(argv[i], "--use-compress-program", 22) == 0)
+            {
+                fprintf(stderr,
+                        "%s: compressed images are read by the Rust unhfs only\n",
+                        argv[i]);
+                free_options(opts);
+                return 1;
+            }
             else if (strcmp(argv[i], "--convert") == 0)
             {
                 opts->convert = true;
@@ -350,7 +366,15 @@ parse_arguments(
             "  --tjson[=FILE]  Alias for --json-file-tree\n"
             "                  (default: IMAGE-file-tree.json)\n"
             "  -O FILE          Output converted image\n"
-            "  --output FILE    Output converted image\n");
+            "  --output FILE    Output converted image\n"
+            "  -z, --gzip       Image is gzip-compressed (found by itself too)\n"
+            "  -J, --xz         Image is xz-compressed (found by itself too)\n"
+            "  --zip, --7z      Image is in a zip or 7z archive\n"
+            "  --member NAME    Archive member to read (default: the only\n"
+            "                   file, else the first disk image)\n"
+            "  -I PROG          Decompress with PROG -d\n"
+            "  --use-compress-program=PROG  Same as -I PROG\n"
+            "  (compressed images: Rust unhfs only)\n");
 
         free_options(opts);
         return 1;

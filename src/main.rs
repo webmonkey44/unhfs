@@ -3,7 +3,7 @@
 //! Every output (listing, JSON, extracted tree, messages) matches the C
 //! reference in reference/ byte for byte; tests/run.sh checks both.
 
-use unhfs::{hfs, image, macenc, tree};
+use unhfs::{compress, hfs, image, macenc, tree};
 
 use std::ffi::OsString;
 use std::fs;
@@ -38,7 +38,15 @@ Options:\n\
 \x20 --tjson[=FILE]  Alias for --json-file-tree\n\
 \x20                 (default: IMAGE-file-tree.json)\n\
 \x20 -O FILE          Output converted image\n\
-\x20 --output FILE    Output converted image\n";
+\x20 --output FILE    Output converted image\n\
+\x20 -z, --gzip       Image is gzip-compressed (found by itself too)\n\
+\x20 -J, --xz         Image is xz-compressed (found by itself too)\n\
+\x20 --zip, --7z      Image is in a zip or 7z archive\n\
+\x20 --member NAME    Archive member to read (default: the only\n\
+\x20                  file, else the first disk image)\n\
+\x20 -I PROG          Decompress with PROG -d\n\
+\x20 --use-compress-program=PROG  Same as -I PROG\n\
+\x20 (compressed images: Rust unhfs only)\n";
 
 #[derive(Default)]
 struct Options {
@@ -56,6 +64,8 @@ struct Options {
     directory: Option<Vec<u8>>,
     image: Option<Vec<u8>>,
     files: Vec<Vec<u8>>,
+    compress: Option<compress::Method>,
+    member: Option<String>,
 }
 
 fn s(b: &[u8]) -> String {
@@ -90,6 +100,26 @@ fn parse(args: Vec<Vec<u8>>) -> Result<Options, ()> {
                 b"-k" => o.keep_existing = true,
                 b"-c" | b"--check" => o.check = true,
                 b"--convert" => o.convert = true,
+                b"-z" | b"--gzip" => o.compress = Some(compress::Method::Gzip),
+                b"-J" | b"--xz" => o.compress = Some(compress::Method::Xz),
+                b"--zip" => o.compress = Some(compress::Method::Zip),
+                b"--7z" => o.compress = Some(compress::Method::SevenZip),
+                b"-I" | b"--use-compress-program" | b"--member" => {
+                    i += 1;
+                    if i >= args.len() {
+                        eprintln!("{} requires an argument", s(a));
+                        return Err(());
+                    }
+                    if a.as_slice() == b"--member" {
+                        o.member = Some(s(&args[i]));
+                    } else {
+                        o.compress = Some(compress::Method::Program(s(&args[i])));
+                    }
+                }
+                _ if a.starts_with(b"--use-compress-program=") => {
+                    o.compress = Some(compress::Method::Program(s(&a[23..])));
+                }
+                _ if a.starts_with(b"--member=") => o.member = Some(s(&a[9..])),
                 b"-C" => {
                     i += 1;
                     if i >= args.len() {
@@ -180,6 +210,7 @@ fn parse(args: Vec<Vec<u8>>) -> Result<Options, ()> {
         eprint!("{}", USAGE);
         return Err(());
     };
+    let image = compress::strip_suffix(&image).to_vec();
     if o.convert && o.output_image.is_none() {
         o.output_image = Some(replace_ext(&image, b".hfs"));
     }
@@ -639,6 +670,7 @@ fn extract(o: &Options) -> i32 {
     let root: Vec<u8> = match &o.directory {
         Some(d) => d.clone(),
         None => {
+            let image = compress::strip_suffix(&image);
             let base = match image.iter().rposition(|&c| c == b'/') {
                 Some(k) => &image[k + 1..],
                 None => &image[..],
@@ -769,6 +801,21 @@ fn copy_file(o: &Options, vol: &mut hfs::Volume, e: &hfs::Entry, dest: &[u8], _u
 fn main() {
     let args: Vec<Vec<u8>> = std::env::args_os().map(|a| a.as_bytes().to_vec()).collect();
     let Ok(o) = parse(args) else { exit(1) };
+    if let Some(img) = &o.image {
+        // Compressed: decompress first, as tar does; the reader then
+        // finds the bytes under the image's path.
+        let path = s(img);
+        let method = o.compress.clone().or_else(|| compress::detect(&path));
+        if let Some(m) = method {
+            match compress::decompress(&path, &m, o.member.as_deref()) {
+                Ok(data) => compress::register(&path, data),
+                Err(e) => {
+                    eprintln!("{}: {}", path, e);
+                    exit(1);
+                }
+            }
+        }
+    }
     let code = if o.check {
         if o.image.is_none() {
             println!("unhfs reads HFS with its built-in libhfs; no external tools are needed.");

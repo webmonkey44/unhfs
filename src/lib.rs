@@ -3,6 +3,7 @@
 
 pub mod hfs;
 pub mod hfsw;
+pub mod compress;
 pub mod image;
 pub mod json;
 pub mod macenc;

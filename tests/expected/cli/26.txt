@@ -23,6 +23,14 @@ Options:
                   (default: IMAGE-file-tree.json)
   -O FILE          Output converted image
   --output FILE    Output converted image
+  -z, --gzip       Image is gzip-compressed (found by itself too)
+  -J, --xz         Image is xz-compressed (found by itself too)
+  --zip, --7z      Image is in a zip or 7z archive
+  --member NAME    Archive member to read (default: the only
+                   file, else the first disk image)
+  -I PROG          Decompress with PROG -d
+  --use-compress-program=PROG  Same as -I PROG
+  (compressed images: Rust unhfs only)
 exit 1
 3fe4379c7109640d446e4a16d15c5a7f5ed18feeac80011ff3ab977752c46ef4  ./d/edge-ja.hfs
 fb90926fc87a0300c97f043cb4e196ba895ac7bd4080195fc759c41c1a1ad853  ./d/edge.cdr

@@ -7,7 +7,9 @@
 //! OS compares names (RelString, case-insensitive), with index levels
 //! as needed. Output depends only on the input: no clock, no host data.
 
-use std::io;
+use std::fs::File;
+use std::io::{self, Read, Seek, SeekFrom, Write};
+use std::path::PathBuf;
 
 const TIMEDIFF: i64 = 2_082_844_800;
 
@@ -47,6 +49,83 @@ pub fn same_name(a: &[u8], b: &[u8]) -> bool {
     relstring(a, b) == std::cmp::Ordering::Equal
 }
 
+/// Contents of a fork: bytes, or a file read when the volume is written
+/// (so a big folder never has to fit in memory).
+pub enum Fork {
+    Mem(Vec<u8>),
+    File(PathBuf, u64),
+}
+
+impl Fork {
+    pub fn len(&self) -> u64 {
+        match self {
+            Fork::Mem(v) => v.len() as u64,
+            Fork::File(_, n) => *n,
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    fn copy_to(&self, sink: &mut dyn Sink, off: u64) -> io::Result<()> {
+        match self {
+            Fork::Mem(v) => sink.write_at(off, v),
+            Fork::File(p, n) => {
+                let mut f = File::open(p)?;
+                let mut buf = vec![0u8; 1 << 20];
+                let mut done = 0u64;
+                while done < *n {
+                    let k = ((*n - done) as usize).min(buf.len());
+                    f.read_exact(&mut buf[..k])
+                        .map_err(|e| io::Error::new(e.kind(), format!("{}: {} (did it change?)", p.display(), e)))?;
+                    sink.write_at(off + done, &buf[..k])?;
+                    done += k as u64;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+/// Where the volume is written: memory or a file.
+pub trait Sink {
+    /// Called once, first: the volume's size.
+    fn set_size(&mut self, len: u64) -> io::Result<()>;
+    fn write_at(&mut self, off: u64, b: &[u8]) -> io::Result<()>;
+}
+
+impl Sink for Vec<u8> {
+    fn set_size(&mut self, len: u64) -> io::Result<()> {
+        self.clear();
+        self.resize(len as usize, 0);
+        Ok(())
+    }
+    fn write_at(&mut self, off: u64, b: &[u8]) -> io::Result<()> {
+        let o = off as usize;
+        self[o..o + b.len()].copy_from_slice(b);
+        Ok(())
+    }
+}
+
+/// A file, with the volume starting at byte BASE (after an image
+/// header). Unwritten parts read as zeros.
+pub struct FileSink {
+    pub file: File,
+    pub base: u64,
+}
+
+impl Sink for FileSink {
+    fn set_size(&mut self, len: u64) -> io::Result<()> {
+        self.file.set_len(0)?;
+        self.file.set_len(self.base + len)
+    }
+    fn write_at(&mut self, off: u64, b: &[u8]) -> io::Result<()> {
+        self.file.seek(SeekFrom::Start(self.base + off))?;
+        self.file.write_all(b)
+    }
+}
+
 /// One folder or file to write. Children of a folder are given by index.
 pub struct Item {
     /// Raw HFS name bytes (1..=31).
@@ -62,8 +141,8 @@ pub struct Item {
     /// Mac wall clock as Unix seconds.
     pub create_time: i64,
     pub modify_time: i64,
-    pub data: Vec<u8>,
-    pub rsrc: Vec<u8>,
+    pub data: Fork,
+    pub rsrc: Fork,
 }
 
 impl Item {
@@ -79,8 +158,8 @@ impl Item {
             locked: false,
             create_time: 0,
             modify_time: 0,
-            data: Vec::new(),
-            rsrc: Vec::new(),
+            data: Fork::Mem(Vec::new()),
+            rsrc: Fork::Mem(Vec::new()),
         }
     }
 }
@@ -287,6 +366,13 @@ fn dinfo_dxinfo(b: &mut [u8], o: usize, it: &Item) {
 /// Writes the volume. ITEMS[0] is the root folder (its name is the
 /// volume name, at most 27 bytes).
 pub fn build(items: &[Item], opt: &Options) -> io::Result<Vec<u8>> {
+    let mut v = Vec::new();
+    build_into(items, opt, &mut v)?;
+    Ok(v)
+}
+
+/// Writes the volume into SINK; returns its size.
+pub fn build_into(items: &[Item], opt: &Options, sink: &mut dyn Sink) -> io::Result<u64> {
     if items.is_empty() || !items[0].dir {
         return Err(err("no root folder"));
     }
@@ -341,7 +427,7 @@ pub fn build(items: &[Item], opt: &Options) -> io::Result<Vec<u8>> {
         let mut used = cat_blocks + xt_blocks;
         for &i in &order {
             if !items[i].dir {
-                used += blocks_needed(items[i].data.len() as u64) + blocks_needed(items[i].rsrc.len() as u64);
+                used += blocks_needed(items[i].data.len()) + blocks_needed(items[i].rsrc.len());
             }
         }
         let want = if opt.size > 0 { opt.size } else { ((used * bs + opt.free) + 8192).max(819_200) };
@@ -360,7 +446,9 @@ pub fn build(items: &[Item], opt: &Options) -> io::Result<Vec<u8>> {
             bs += 512;
             continue;
         }
-        return write(items, &order, &sorted, &parent_of, &cnid, next, bs as u32, sectors, bitmap_sectors, nblocks as u32, cat_blocks as u32, opt);
+        sink.set_size(sectors * 512)?;
+        write(items, &order, &sorted, &parent_of, &cnid, next, bs as u32, sectors, bitmap_sectors, nblocks as u32, cat_blocks as u32, opt, sink)?;
+        return Ok(sectors * 512);
     }
 }
 
@@ -378,11 +466,11 @@ fn write(
     nblocks: u32,
     cat_blocks: u32,
     opt: &Options,
-) -> io::Result<Vec<u8>> {
+    sink: &mut dyn Sink,
+) -> io::Result<()> {
     let first_block = (3 + bitmap_sectors) as u16;
     let xt_blocks = 1u32;
-    let mut img = vec![0u8; (sectors * 512) as usize];
-    let ablock = |n: u32| first_block as usize * 512 + n as usize * bs as usize;
+    let ablock = |n: u32| first_block as u64 * 512 + n as u64 * bs as u64;
 
     // Forks, in walk order, one extent each.
     let mut alloc = xt_blocks + cat_blocks;
@@ -392,19 +480,18 @@ fn write(
         if it.dir {
             continue;
         }
-        let mut place = |data: &[u8], img: &mut Vec<u8>| -> (u16, u16) {
-            let n = (data.len() as u64).div_ceil(bs as u64) as u32;
+        let mut place = |data: &Fork, sink: &mut dyn Sink| -> io::Result<(u16, u16)> {
+            let n = data.len().div_ceil(bs as u64) as u32;
             if n == 0 {
-                return (0, 0);
+                return Ok((0, 0));
             }
-            let o = ablock(alloc);
-            img[o..o + data.len()].copy_from_slice(data);
+            data.copy_to(sink, ablock(alloc))?;
             let e = (alloc as u16, n as u16);
             alloc += n;
-            e
+            Ok(e)
         };
-        let d = place(&it.data, &mut img);
-        let r = place(&it.rsrc, &mut img);
+        let d = place(&it.data, sink)?;
+        let r = place(&it.rsrc, sink)?;
         ext[i] = (d, r);
     }
 
@@ -474,13 +561,15 @@ fn write(
     let cat_nodes = cat_blocks * bs / 512;
     let cat = btree(&recs, cat_nodes)?;
     let xt = empty_extents(xt_blocks * bs / 512);
-    img[ablock(0)..ablock(0) + xt.len()].copy_from_slice(&xt);
-    img[ablock(xt_blocks)..ablock(xt_blocks) + cat.len()].copy_from_slice(&cat);
+    sink.write_at(ablock(0), &xt)?;
+    sink.write_at(ablock(xt_blocks), &cat)?;
 
     // Volume bitmap.
+    let mut bitmap = vec![0u8; bitmap_sectors as usize * 512];
     for b in 0..alloc as usize {
-        img[3 * 512 + b / 8] |= 0x80 >> (b % 8);
+        bitmap[b / 8] |= 0x80 >> (b % 8);
     }
+    sink.write_at(3 * 512, &bitmap)?;
 
     // MDB.
     let root = &items[0];
@@ -518,10 +607,9 @@ fn write(
     }
     if let Some(boot) = &opt.boot {
         let n = boot.len().min(1024);
-        img[..n].copy_from_slice(&boot[..n]);
+        sink.write_at(0, &boot[..n])?;
     }
-    img[1024..1024 + 162].copy_from_slice(&m);
-    let alt = ((sectors - 2) * 512) as usize;
-    img[alt..alt + 162].copy_from_slice(&m);
-    Ok(img)
+    sink.write_at(1024, &m)?;
+    sink.write_at((sectors - 2) * 512, &m)?;
+    Ok(())
 }

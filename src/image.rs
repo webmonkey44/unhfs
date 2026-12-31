@@ -7,6 +7,7 @@
 //!
 //! Matches reference/src/hfs_image.c.
 
+use crate::compress::{self, Source};
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom, Write};
 
@@ -24,11 +25,11 @@ fn be32(b: &[u8], o: usize) -> u32 {
     u32::from_be_bytes([b[o], b[o + 1], b[o + 2], b[o + 3]])
 }
 
-fn read_at(f: &mut File, off: u64, buf: &mut [u8]) -> bool {
+fn read_at(f: &mut Source, off: u64, buf: &mut [u8]) -> bool {
     f.seek(SeekFrom::Start(off)).is_ok() && f.read_exact(buf).is_ok()
 }
 
-fn sig_at(f: &mut File, off: u64) -> Option<u16> {
+fn sig_at(f: &mut Source, off: u64) -> Option<u16> {
     let mut s = [0u8; 2];
     if read_at(f, off + 1024, &mut s) {
         Some(be16(&s, 0))
@@ -37,11 +38,11 @@ fn sig_at(f: &mut File, off: u64) -> Option<u16> {
     }
 }
 
-fn is_hfs_at(f: &mut File, off: u64) -> bool {
+fn is_hfs_at(f: &mut Source, off: u64) -> bool {
     sig_at(f, off) == Some(0x4244)
 }
 
-fn bad_volume_kind(f: &mut File, off: u64) -> Option<&'static str> {
+fn bad_volume_kind(f: &mut Source, off: u64) -> Option<&'static str> {
     match sig_at(f, off)? {
         0xD2D7 => Some("MFS"),
         0x482B | 0x4858 => Some("HFS+"),
@@ -49,7 +50,7 @@ fn bad_volume_kind(f: &mut File, off: u64) -> Option<&'static str> {
     }
 }
 
-fn find_apm(f: &mut File, size: u64) -> Option<(u64, u64)> {
+fn find_apm(f: &mut Source, size: u64) -> Option<(u64, u64)> {
     let mut e = [0u8; 512];
     let mut bs: u32 = 512;
     if read_at(f, 0, &mut e) && be16(&e, 0) == 0x4552 {
@@ -103,7 +104,7 @@ fn find_apm(f: &mut File, size: u64) -> Option<(u64, u64)> {
 
 /// Finds the volume, or prints why not (as the C version does).
 pub fn locate(path: &str) -> Option<Located> {
-    let mut f = match File::open(path) {
+    let mut f = match compress::open(path) {
         Ok(f) => f,
         Err(_) => {
             eprintln!("Cannot open {}", path);
@@ -140,7 +141,7 @@ pub fn locate(path: &str) -> Option<Located> {
 pub fn convert(input: &str, output: &str) -> bool {
     let Some(loc) = locate(input) else { return false };
     println!("Writing raw HFS volume from {} image...", loc.kind);
-    let Ok(mut inp) = File::open(input) else { return false };
+    let Ok(mut inp) = compress::open(input) else { return false };
     let Ok(mut out) = File::create(output) else { return false };
     if inp.seek(SeekFrom::Start(loc.off)).is_err() {
         return false;
@@ -184,6 +185,7 @@ impl Format {
 
     /// From the output file's extension; raw if unknown.
     pub fn by_path(p: &str) -> Format {
+        let p = std::str::from_utf8(crate::compress::strip_suffix(p.as_bytes())).unwrap_or(p);
         let base = p.rsplit('/').next().unwrap_or(p);
         match base.rsplit_once('.') {
             Some((_, ext)) => Format::by_name(ext).unwrap_or(Format::Raw),
@@ -200,31 +202,82 @@ fn put32(b: &mut [u8], o: usize, v: u32) {
     b[o..o + 4].copy_from_slice(&v.to_be_bytes());
 }
 
-/// Wraps a raw volume (length a multiple of 2048) in FORMAT.
-pub fn wrap(vol: &[u8], vname: &[u8], format: Format) -> Vec<u8> {
+/// Bytes before the volume in FORMAT.
+pub fn prefix_len(format: Format) -> u64 {
     match format {
-        Format::Raw => vol.to_vec(),
-        Format::Dc42 => dc42(vol, vname),
-        Format::Hda => apm(vol, 512),
-        Format::Cdr => apm(vol, 2048),
+        Format::Raw => 0,
+        Format::Dc42 => 84,
+        Format::Hda | Format::Cdr => 64 * 512,
     }
 }
 
-fn dc42(v: &[u8], vname: &[u8]) -> Vec<u8> {
-    let mut h = vec![0u8; 84];
-    let n = vname.len().min(63);
-    h[0] = n as u8;
-    h[1..1 + n].copy_from_slice(&vname[..n]);
-    put32(&mut h, 64, v.len() as u32);
-    let mut sum: u32 = 0;
+/// Bytes after the volume in FORMAT.
+pub fn suffix_len(format: Format) -> u64 {
+    match format {
+        Format::Hda | Format::Cdr => 64 * 512,
+        _ => 0,
+    }
+}
+
+/// Wraps a raw volume (length a multiple of 2048) in FORMAT.
+pub fn wrap(vol: &[u8], vname: &[u8], format: Format) -> Vec<u8> {
+    let mut out = header(vol.len() as u64, dc42_sum(0, vol), vname, format);
+    out.extend_from_slice(vol);
+    out.resize(out.len() + suffix_len(format) as usize, 0);
+    out
+}
+
+/// Finishes FORMAT around a volume of VOL_LEN bytes already written to
+/// F at prefix_len(format): header, checksum, trailing blocks.
+pub fn finish_file(f: &mut File, vol_len: u64, vname: &[u8], format: Format) -> std::io::Result<()> {
+    let base = prefix_len(format);
+    let mut sum = 0u32;
+    if format == Format::Dc42 {
+        f.seek(SeekFrom::Start(base))?;
+        let mut buf = vec![0u8; 1 << 20];
+        let mut left = vol_len;
+        while left > 0 {
+            let n = left.min(buf.len() as u64) as usize;
+            f.read_exact(&mut buf[..n])?;
+            sum = dc42_sum(sum, &buf[..n]);
+            left -= n as u64;
+        }
+    }
+    let h = header(vol_len, sum, vname, format);
+    f.seek(SeekFrom::Start(0))?;
+    f.write_all(&h)?;
+    f.set_len(base + vol_len + suffix_len(format))?;
+    f.flush()
+}
+
+/// Disk Copy 4.2 checksum, continued over V (even length).
+fn dc42_sum(mut sum: u32, v: &[u8]) -> u32 {
     for w in v.chunks_exact(2) {
         sum = sum.wrapping_add(u16::from_be_bytes([w[0], w[1]]) as u32);
         sum = sum.rotate_right(1);
     }
+    sum
+}
+
+fn header(vol_len: u64, sum: u32, vname: &[u8], format: Format) -> Vec<u8> {
+    match format {
+        Format::Raw => Vec::new(),
+        Format::Dc42 => dc42(vol_len, sum, vname),
+        Format::Hda => apm(vol_len, 512),
+        Format::Cdr => apm(vol_len, 2048),
+    }
+}
+
+fn dc42(vol_len: u64, sum: u32, vname: &[u8]) -> Vec<u8> {
+    let mut h = vec![0u8; 84];
+    let n = vname.len().min(63);
+    h[0] = n as u8;
+    h[1..1 + n].copy_from_slice(&vname[..n]);
+    put32(&mut h, 64, vol_len as u32);
     put32(&mut h, 72, sum);
     // Disk format: 0 = 400K, 1 = 800K, 2 = 720K, 3 = 1440K; other sizes
     // use 3, as the test disks do.
-    let (fmt, byte) = match v.len() {
+    let (fmt, byte) = match vol_len {
         409_600 => (0, 0x12),
         819_200 => (1, 0x22),
         737_280 => (2, 0x22),
@@ -233,14 +286,13 @@ fn dc42(v: &[u8], vname: &[u8]) -> Vec<u8> {
     h[80] = fmt;
     h[81] = byte;
     put16(&mut h, 82, 0x0100);
-    h.extend_from_slice(v);
     h
 }
 
 /// DDR, map entries in 512-byte blocks 1..3, volume at block 64, then
 /// 64 free blocks.
-fn apm(v: &[u8], ddr_block: u32) -> Vec<u8> {
-    let vblocks = (v.len() / 512) as u32;
+fn apm(vol_len: u64, ddr_block: u32) -> Vec<u8> {
+    let vblocks = (vol_len / 512) as u32;
     let total = 64 + vblocks + 64;
     let mut h = vec![0u8; 64 * 512];
     put16(&mut h, 0, 0x4552);
@@ -261,7 +313,5 @@ fn apm(v: &[u8], ddr_block: u32) -> Vec<u8> {
         put32(&mut h, e + 84, count[i]);
         put32(&mut h, e + 88, if i == 1 { 0x33 } else { 0x03 });
     }
-    h.extend_from_slice(v);
-    h.resize(h.len() + 64 * 512, 0);
     h
 }

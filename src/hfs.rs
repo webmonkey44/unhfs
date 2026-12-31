@@ -5,7 +5,7 @@
 //! order, which is what libhfs's hfs_readdir returns, so the C
 //! reference and this reader list children in the same order.
 
-use std::fs::File;
+use crate::compress::{self, Source};
 use std::io::{self, Read, Seek, SeekFrom};
 
 const TIMEDIFF: i64 = 2_082_844_800;
@@ -59,7 +59,7 @@ pub struct Entry {
 }
 
 pub struct Volume {
-    file: File,
+    file: Source,
     base: u64,
     block_size: u32,
     first_block: u16,
@@ -74,7 +74,7 @@ pub struct Volume {
 impl Volume {
     /// Opens the HFS volume at byte BASE (LEN bytes) of PATH.
     pub fn open(path: &str, base: u64, len: u64) -> io::Result<Volume> {
-        let file = File::open(path)?;
+        let file = compress::open(path)?;
         // libhfs: "volume is smaller than 800K"
         if len / 512 < 1600 {
             return Err(bad("volume is smaller than 800K"));
